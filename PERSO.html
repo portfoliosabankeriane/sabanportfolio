@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Mentions légales — Kériane Saban</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        @font-face { font-family:'CustomFont'; src:url('TYPO/Sprite Graffiti.otf') format('opentype'); }
+        :root { --blue:#2b6fff; --nav:88px; }
+        *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+        html,body { font-family:'IBM Plex Mono',monospace; background:#f0f0f0; color:#111; min-height:100vh; overflow-x:hidden; }
+
+        /* NAVBAR */
+        .navbar { position:fixed; top:0; left:0; right:0; height:var(--nav); z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:0 clamp(1.2rem,5vw,3.5rem); background:#f0f0f0; border-bottom:1px solid #ddd; }
+        .nav-logo { display:flex; align-items:center; gap:.5rem; text-decoration:none; }
+        .logo-img { width:54px; height:54px; object-fit:contain; filter:invert(1); }
+        .nav-brand { font-family:'CustomFont','IBM Plex Mono',monospace; font-size:1.1rem; letter-spacing:.22em; color:#111; }
+        .nav-links { display:flex; align-items:center; gap:2.8rem; }
+        .nav-item { font-size:1rem; letter-spacing:.14em; color:#111; font-weight:500; text-decoration:none; transition:opacity .3s; }
+        .nav-item:hover { opacity:.5; }
+        .dropdown { position:relative; }
+        .dropdown-trigger { display:flex; align-items:center; gap:.35rem; background:none; border:none; font-family:'IBM Plex Mono',monospace; font-size:1rem; letter-spacing:.14em; font-weight:500; color:#111; cursor:pointer; }
+        .dropdown-trigger:hover { opacity:.5; }
+        .chevron { transition:transform .3s; }
+        .dropdown-trigger[aria-expanded=true] .chevron { transform:rotate(180deg); }
+        .dropdown-menu { position:absolute; top:calc(100% + 1rem); left:50%; transform:translateX(-50%) translateY(-8px); background:#fff; border:1px solid #ddd; border-radius:12px; padding:.5rem 0; min-width:165px; opacity:0; pointer-events:none; transition:opacity .22s,transform .22s; box-shadow:0 8px 24px rgba(0,0,0,.1); list-style:none; z-index:600; }
+        .dropdown-menu.open { opacity:1; pointer-events:auto; transform:translateX(-50%) translateY(0); }
+        .dropdown-menu li a { display:block; padding:.75rem 1.5rem; font-size:.95rem; letter-spacing:.1em; color:#111; text-decoration:none; }
+        .dropdown-menu li a:hover { background:#f5f5f5; }
+        .nav-controls { flex-shrink:0; }
+        .burger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:4px; }
+        .burger span { display:block; width:24px; height:2px; background:#111; transition:all .3s; transform-origin:center; }
+        .burger.active span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+        .burger.active span:nth-child(2) { opacity:0; }
+        .burger.active span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+        .theme-mobile-btn { display:none; }
+
+        /* PAGE */
+        .page-wrap {
+            padding-top:calc(var(--nav) + 3rem);
+            padding-bottom:5rem;
+            max-width:800px;
+            margin:0 auto;
+            padding-left:clamp(1.2rem,5vw,2rem);
+            padding-right:clamp(1.2rem,5vw,2rem);
+        }
+
+        .page-title {
+            font-family:'CustomFont','IBM Plex Mono',monospace;
+            font-size:clamp(2.5rem,7vw,4.5rem);
+            color:#111;
+            margin-bottom:2.5rem;
+            text-align:center;
+        }
+
+        /* ONGLETS */
+        .tabs-bar {
+            display:flex; gap:.4rem;
+            background:#e4e4e4;
+            border-radius:50px; padding:.35rem;
+            width:fit-content; margin:0 auto 2.5rem;
+        }
+        .tab-btn {
+            height:36px; border-radius:36px; border:none;
+            background:transparent; color:#666;
+            cursor:pointer; font-size:.72rem; letter-spacing:.14em;
+            font-family:'IBM Plex Mono',monospace; font-weight:600;
+            padding:0 1.4rem; white-space:nowrap; transition:background .2s,color .2s;
+        }
+        .tab-btn.active { background:#111; color:#fff; }
+        .tab-btn:hover:not(.active) { color:#111; }
+
+        /* CARTE PRINCIPALE */
+        .card {
+            background:#fff;
+            border-radius:20px;
+            padding:2.5rem;
+            box-shadow:0 2px 20px rgba(0,0,0,.08);
+        }
+
+        /* SECTIONS DANS LA CARTE */
+        .section-block {
+            padding:1.8rem 0;
+            border-bottom:1px solid #eee;
+        }
+        .section-block:first-child { padding-top:0; }
+        .section-block:last-child { border-bottom:none; padding-bottom:0; }
+
+        .section-tag {
+            font-size:.75rem; letter-spacing:.3em; text-transform:uppercase;
+            color:#111; margin-bottom:.4rem;
+        }
+        .section-title {
+            font-size:1.1rem; font-weight:600; color:#111;
+            letter-spacing:.05em; margin-bottom:1rem;
+        }
+        .section-text {
+            font-size:.88rem; line-height:2; color:#333;
+        }
+        .section-text a { color:#111; text-decoration:underline; }
+        .section-text a:hover { opacity:.6; }
+        .section-text strong { color:#111; font-weight:600; }
+
+        /* LIGNES INFO */
+        .info-row {
+            display:flex; gap:1rem; align-items:flex-start;
+            padding:.6rem 0; border-bottom:1px solid #f0f0f0;
+        }
+        .info-row:last-child { border-bottom:none; }
+        .info-label {
+            font-size:.75rem; letter-spacing:.15em; text-transform:uppercase;
+            color:#111; flex-shrink:0; width:140px; padding-top:.15rem;
+        }
+        .info-value { font-size:.88rem; color:#111; line-height:1.8; }
+        .info-value a { color:#111; text-decoration:underline; }
+        .info-value a:hover { opacity:.6; }
+        .info-value strong { font-weight:600; }
+
+        /* LISTE */
+        .simple-list {
+            padding-left:1.2rem;
+            font-size:.88rem; line-height:2.2;
+            color:#333; list-style:disc;
+            margin-top:.8rem;
+        }
+
+        /* PANNEAU */
+        .tab-panel { display:none; }
+        .tab-panel.active { display:block; }
+
+        /* FLOAT */
+        .float-widget { position:fixed; bottom:2rem; right:1.5rem; z-index:8000; display:flex; flex-direction:column; align-items:flex-end; gap:.8rem; }
+        .float-btn { width:48px; height:48px; border-radius:50%; background:#111; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(0,0,0,.2); font-size:1.1rem; color:#fff; transition:transform .25s; }
+        .float-btn:hover { transform:scale(1.08); }
+        .float-panel { background:#fff; border:1px solid #e0e0e0; border-radius:16px; padding:1.2rem; width:200px; box-shadow:0 8px 30px rgba(0,0,0,.12); display:flex; flex-direction:column; gap:1rem; }
+        .float-panel[hidden] { display:none; }
+        .float-lbl { font-size:.58rem; letter-spacing:.2em; color:#999; }
+        .float-divider { height:1px; background:#eee; }
+        .float-lang-btns { display:flex; gap:.4rem; }
+        .float-lang-btn { flex:1; border-radius:8px; padding:.38rem 0; font-family:'IBM Plex Mono',monospace; font-size:.7rem; cursor:pointer; border:1px solid #ddd; background:#f5f5f5; color:#666; transition:all .2s; }
+        .float-lang-btn.active { background:#111; border-color:#111; color:#fff; }
+        .float-voice-btn { display:flex; align-items:center; gap:.5rem; width:100%; background:#f5f5f5; border:1px solid #ddd; border-radius:8px; padding:.45rem .85rem; font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:#555; cursor:pointer; transition:all .2s; }
+        .float-voice-btn:hover { border-color:#111; color:#111; }
+
+        .tabs-select-wrap { display:none; width:100%; margin-bottom:2rem; }
+        .tabs-select {
+            width:100%; appearance:none; -webkit-appearance:none;
+            background:#fff; border:1px solid #ddd; border-radius:14px;
+            padding:.75rem 3rem .75rem 1.2rem;
+            font-family:'IBM Plex Mono',monospace; font-size:.78rem;
+            letter-spacing:.1em; color:#111; cursor:pointer; outline:none;
+        }
+
+        @media(max-width:768px) {
+            #tabsBar { display:none !important; }
+            .tabs-select-wrap { display:block; }
+            .nav-controls { display:none; }
+            .burger { display:flex; }
+            .nav-links { position:fixed; top:var(--nav); left:0; right:0; background:#f0f0f0; flex-direction:column; align-items:flex-start; padding:2rem; gap:1.5rem; z-index:490; border-bottom:1px solid #ddd; display:none; }
+            .nav-links.open { display:flex; }
+            .nav-links .dropdown-menu { position:static; transform:none; opacity:1; pointer-events:auto; box-shadow:none; width:100%; margin-top:.5rem; display:none; }
+            .nav-links .dropdown-menu.open { display:block; }
+            .card { padding:1.4rem; }
+            .info-label { width:90px; }
+            .tabs-bar { width:100%; justify-content:center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">
+            <img src="IMAGE/LOGO.webp" alt="Logo" class="logo-img" onerror="this.style.display='none'" />
+            <span class="nav-brand">PORTFOLIO</span>
+        </a>
+        <button class="burger" id="burger" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html" class="nav-item" id="nav-accueil">Accueil</a>
+            <div class="dropdown">
+                <button class="dropdown-trigger" id="ddTrig" aria-expanded="false">
+                    <span id="nav-projets">Projets</span><span class="chevron">▾</span>
+                </button>
+                <ul class="dropdown-menu" id="ddMenu">
+                    <li><a href="MMI.html" id="dd-univ">Mes projets</a></li>
+                    <li><a href="alternance.html" id="dd-alt">Alternance</a></li>
+                </ul>
+            </div>
+            <a href="index.html#contact" class="nav-item" id="nav-contact">Contact</a>
+        </nav>
+    </header>
+
+    <main class="page-wrap">
+        <h1 class="page-title" id="hero-title">LÉGAL</h1>
+
+        <div class="tabs-bar" id="tabsBar">
+            <button class="tab-btn active" data-tab="mentions" id="tab-mentions">MENTIONS LÉGALES</button>
+            <button class="tab-btn" data-tab="politique" id="tab-politique">POLITIQUE DE CONFIDENTIALITÉ</button>
+        </div>
+        <div class="tabs-select-wrap" id="tabsSelectWrap">
+            <div style="position:relative;">
+                <select class="tabs-select" id="tabsSelect">
+                    <option value="mentions" id="sel-mentions">MENTIONS LÉGALES</option>
+                    <option value="politique" id="sel-politique">POLITIQUE DE CONFIDENTIALITÉ</option>
+                </select>
+                <span style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);pointer-events:none;color:#111;">▾</span>
+            </div>
+        </div>
+
+        <!-- MENTIONS LÉGALES -->
+        <div class="tab-panel active" id="panel-mentions">
+            <div class="card">
+
+                <div class="section-block" style="padding-top:0;border-bottom:1px solid #eee;">
+                    <p class="section-text" id="ml-intro">Dernière mise à jour : 05/06/2026<br><br>Conformément aux dispositions des articles 6-III et 19 de la loi n°2004-575 du 21 juin 2004 pour la Confiance dans l'Économie Numérique (LCEN), il est précisé aux utilisateurs du site <strong>PORTFOLIO KERIANE SABAN</strong> l'identité des différents intervenants dans le cadre de sa réalisation et de son suivi.</p>
+                </div>
+
+                <div class="section-block">
+                    <p class="section-tag" id="ml-tag-1">Éditeur du site</p>
+                    <p class="section-title" id="ml-title-1">Responsable de publication</p>
+                    <div class="info-row">
+                        <span class="info-label" id="ml-lbl-nom">Nom</span>
+                        <span class="info-value">Kériane SABAN</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label" id="ml-lbl-statut">Statut</span>
+                        <span class="info-value" id="ml-val-statut">Étudiante — BUT MMI, IUT de la Guadeloupe</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label" id="ml-lbl-contact">Contact</span>
+                        <span class="info-value"><a href="mailto:sabankeriane42@gmail.com">sabankeriane42@gmail.com</a></span>
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <p class="section-tag" id="ml-tag-2">Hébergement</p>
+                    <p class="section-title" id="ml-title-2">Hébergeur du site</p>
+                    <div class="info-row">
+                        <span class="info-label" id="ml-lbl-heberg">Hébergeur</span>
+                        <span class="info-value">GitHub Pages — GitHub, Inc.</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label" id="ml-lbl-adresse">Adresse</span>
+                        <span class="info-value">88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label" id="ml-lbl-site">Site</span>
+                        <span class="info-value"><a href="https://pages.github.com" target="_blank" rel="noopener">pages.github.com</a></span>
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <p class="section-tag" id="ml-tag-3">Propriété intellectuelle</p>
+                    <p class="section-title" id="ml-title-3">Droits & contenus</p>
+                    <p class="section-text" id="ml-text-3">L'ensemble des contenus présents sur ce portfolio (textes, images, vidéos, design, code) est la propriété exclusive de <strong>Kériane SABAN</strong>, sauf mention contraire. Toute reproduction, distribution ou utilisation sans autorisation préalable est interdite.</p>
+                </div>
+
+                <div class="section-block">
+                    <p class="section-tag" id="ml-tag-4">Responsabilité</p>
+                    <p class="section-title" id="ml-title-4">Limitation de responsabilité</p>
+                    <p class="section-text" id="ml-text-4">Ce site est un portfolio personnel à but non commercial. L'éditrice s'efforce de maintenir les informations à jour mais ne peut garantir l'exactitude ou l'exhaustivité de l'ensemble des contenus. Les liens externes présents sur ce site renvoient vers des sites tiers dont l'éditrice ne peut être tenue responsable.</p>
+                </div>
+
+                <div class="section-block">
+                    <p class="section-tag" id="ml-tag-5">Droit applicable</p>
+                    <p class="section-title" id="ml-title-5">Juridiction</p>
+                    <p class="section-text" id="ml-text-5">Ce site est soumis au droit français. En cas de litige, les tribunaux français sont seuls compétents.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- POLITIQUE DE CONFIDENTIALITÉ -->
+        <div class="tab-panel" id="panel-politique">
+            <div class="card">
+
+                <div class="section-block" style="padding-top:0;border-bottom:1px solid #eee;">
+                    <p class="section-text" id="pc-intro">Dernière mise à jour : 05/06/2026<br><br>La présente politique de confidentialité a pour objectif d'informer les utilisateurs du site <strong>PORTFOLIO KERIANE SABAN</strong> sur la manière dont leurs données personnelles sont collectées, utilisées et protégées.</p>
+                </div>
+
+                <div class="section-block">
+                    <p class="section-tag" id="pc-tag-1">Introduction</p>
+                    <p class="section-title" id="pc-title-1">Votre vie privée nous importe</p>
+                    <p class="section-text" id="pc-text-1">Ce portfolio personnel ne collecte aucune donnée de navigation, ne dépose aucun cookie de traçage et n'utilise aucun outil d'analyse comportementale. La seule collecte de données intervient via le <strong>formulaire de contact</strong>.</p>
+                </div>
+
+                <div class="section-block">
+                    <p class="section-tag" id="pc-tag-2">Données collectées</p>
+                    <p class="section-title" id="pc-title-2">Formulaire de contact</p>
+                    <p class="section-text" id="pc-text-2">Lorsque vous utilisez le formulaire de contact, les informations suivantes sont transmises et traitées :</p>
+                    <ul class="simple-list">
+                        <li id="pc-item-email">Adresse e-mail</li>
+                        <li id="pc-item-nom">Prénom / Nom</li>
+                        <li id="pc-item-msg">Message</li>
+                    </ul>
+                </div>
+
+                <div class="section-block">
+                    <p class="section-tag" id="pc-tag-fin">Finalité de la collecte</p>
+                    <p class="section-title" id="pc-title-fin">Utilisation des données</p>
+                    <p class="section-text" id="pc-text-fin">Les données personnelles collectées sont utilisées exclusivement pour :</p>
+                    <ul class="simple-list">
+                        <li id="pc-fin-1">Répondre à vos demandes de contact</li>
+                        <li id="pc-fin-2">Échanger à propos de mes projets ou de mes services</li>
+                        <li id="pc-fin-3">Tenir informé(e) l'utilisateur des actualités du portfolio (le cas échéant)</li>
+                    </ul>
+                    <p class="section-text" style="margin-top:1rem;" id="pc-fin-note">Aucune de vos données ne sera vendue, cédée ou utilisée à des fins commerciales.</p>
+                </div>
+
+                <div class="section-block">
+                    <p class="section-tag" id="pc-tag-3">Prestataire</p>
+                    <p class="section-title" id="pc-title-3">Traitement via Formspree</p>
+                    <div class="info-row">
+                        <span class="info-label" id="pc-lbl-service">Service</span>
+                        <span class="info-value">Formspree, Inc.</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label" id="pc-lbl-objet">Objet</span>
+                        <span class="info-value" id="pc-val-objet">Réception et transmission des messages du formulaire de contact</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label" id="pc-lbl-conservation">Conservation</span>
+                        <span class="info-value" id="pc-val-conservation"><strong>1 mois</strong> — suppression automatique après ce délai</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label" id="pc-lbl-partage">Partage</span>
+                        <span class="info-value" id="pc-val-partage">Aucune donnée revendue ni partagée avec des tiers</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Site</span>
+                        <span class="info-value"><a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener">Politique Formspree →</a></span>
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <p class="section-tag" id="pc-tag-4">Vos droits</p>
+                    <p class="section-title" id="pc-title-4">RGPD — Droits sur vos données</p>
+                    <p class="section-text" id="pc-text-4">Conformément au RGPD, vous disposez des droits suivants :</p>
+                    <ul class="simple-list">
+                        <li id="pc-droit-1">Droit d'accès à vos données</li>
+                        <li id="pc-droit-2">Droit de rectification</li>
+                        <li id="pc-droit-3">Droit à l'effacement (droit à l'oubli)</li>
+                        <li id="pc-droit-4">Droit d'opposition au traitement</li>
+                    </ul>
+                    <p id="pc-contact-mail" style="margin-top:1rem;font-size:.88rem;line-height:2;color:#333;">Pour exercer ces droits : <strong>sabankeriane42@gmail.com</strong></p>
+                </div>
+
+                <div class="section-block">
+                    <p class="section-tag" id="pc-tag-5">Cookies</p>
+                    <p class="section-title" id="pc-title-5">Gestion des cookies</p>
+                    <p class="section-text" id="pc-text-5">Ce site utilise uniquement le <strong>stockage local (localStorage)</strong> pour mémoriser vos préférences (langue). Ces données restent sur votre appareil et ne sont pas transmises à des serveurs tiers. Aucun cookie tiers n'est déposé.</p>
+                </div>
+
+                <div class="section-block">
+                    <p class="section-tag" id="pc-tag-6">Mise à jour</p>
+                    <p class="section-title" id="pc-title-6">Dernière mise à jour</p>
+                    <p class="section-text" id="pc-text-6">Cette politique de confidentialité a été mise à jour le <strong>5 juin 2026</strong>.</p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FLOAT -->
+    <div class="float-widget">
+        <button class="float-btn" id="floatBtn">⚙</button>
+        <div class="float-panel" id="floatPanel" hidden>
+            <div>
+                <p class="float-lbl" id="fl-lang">LANGUE</p>
+                <div class="float-lang-btns">
+                    <button class="float-lang-btn active" data-lang="fr">FR</button>
+                    <button class="float-lang-btn" data-lang="en">EN</button>
+                    <button class="float-lang-btn" data-lang="es">ES</button>
+                </div>
+            </div>
+            <div class="float-divider"></div>
+            <div>
+                <p class="float-lbl" id="fl-voice">LECTURE VOCALE</p>
+                <button class="float-voice-btn" id="voiceBtn">
+                    <span id="voiceIcon">🔊</span>
+                    <span id="voiceLabel">Lire la page</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    /* NAVBAR */
+    var burger=document.getElementById('burger'),nl=document.getElementById('navLinks');
+    burger.addEventListener('click',function(e){e.stopPropagation();var o=burger.classList.contains('active');burger.classList.toggle('active',!o);nl.style.display=o?'none':'flex';nl.classList.toggle('open',!o);});
+    document.addEventListener('click',function(e){if(!burger.contains(e.target)&&!nl.contains(e.target)){burger.classList.remove('active');if(window.innerWidth<=768)nl.style.display='none';nl.classList.remove('open');}});
+    var ddt=document.getElementById('ddTrig'),ddm=document.getElementById('ddMenu');
+    ddt.addEventListener('click',function(e){e.stopPropagation();var o=ddt.getAttribute('aria-expanded')==='true';ddt.setAttribute('aria-expanded',String(!o));ddm.classList.toggle('open',!o);});
+    document.addEventListener('click',function(){ddt.setAttribute('aria-expanded','false');ddm.classList.remove('open');});
+    if(window.innerWidth<=768)nl.style.display='none';
+
+    /* ONGLETS */
+    document.querySelectorAll('.tab-btn').forEach(function(btn){
+        btn.addEventListener('click',function(){
+            document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+            document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+            btn.classList.add('active');
+            var tab = btn.getAttribute('data-tab');
+            document.getElementById('panel-'+tab).classList.add('active');
+            var s = document.getElementById('tabsSelect');
+            if(s) s.value = tab;
+        });
+    });
+
+    /* TRADUCTIONS */
+    var curLang=localStorage.getItem('lang')||'fr';
+    var ttsOn=false;
+
+    var TU={
+        fr:{
+            'nav-accueil':'Accueil','nav-projets':'Projets','nav-contact':'Contact',
+            'dd-alt':'Alternance','dd-univ':'Mes projets',
+            'hero-title':'LÉGAL',
+            'tab-mentions':'MENTIONS LÉGALES','tab-politique':'POLITIQUE DE CONFIDENTIALITÉ',
+            'fl-lang':'LANGUE','fl-voice':'LECTURE VOCALE','voice-read':'Lire la page','voice-stop':'Arrêter',
+            'ml-tag-1':'Éditeur du site','ml-title-1':'Responsable de publication',
+            'ml-lbl-nom':'Nom','ml-lbl-statut':'Statut','ml-lbl-contact':'Contact',
+            'ml-val-statut':'Étudiante — BUT MMI, IUT de la Guadeloupe',
+            'ml-tag-2':'Hébergement','ml-title-2':'Hébergeur du site',
+            'ml-lbl-heberg':'Hébergeur','ml-lbl-adresse':'Adresse','ml-lbl-site':'Site',
+            'ml-tag-3':'Propriété intellectuelle','ml-title-3':'Droits & contenus',
+            'ml-text-3':"L'ensemble des contenus présents sur ce portfolio (textes, images, vidéos, design, code) est la propriété exclusive de Kériane SABAN, sauf mention contraire. Toute reproduction, distribution ou utilisation sans autorisation préalable est interdite.",
+            'ml-tag-4':'Responsabilité','ml-title-4':'Limitation de responsabilité',
+            'ml-text-4':"Ce site est un portfolio personnel à but non commercial. L'éditrice s'efforce de maintenir les informations à jour mais ne peut garantir l'exactitude ou l'exhaustivité des contenus. Les liens externes renvoient vers des sites tiers dont l'éditrice ne peut être tenue responsable.",
+            'ml-tag-5':'Droit applicable','ml-title-5':'Juridiction',
+            'ml-text-5':'Ce site est soumis au droit français. En cas de litige, les tribunaux français sont seuls compétents.',
+            'pc-tag-1':'Introduction','pc-title-1':'Votre vie privée nous importe',
+            'pc-text-1':"Ce portfolio personnel ne collecte aucune donnée de navigation, ne dépose aucun cookie de traçage et n'utilise aucun outil d'analyse comportementale. La seule collecte de données intervient via le formulaire de contact.",
+            'pc-tag-2':'Données collectées','pc-title-2':'Formulaire de contact',
+            'pc-text-2':'Lorsque vous utilisez le formulaire de contact, les informations suivantes sont transmises et traitées :',
+            'pc-item-email':'Adresse e-mail','pc-item-nom':'Prénom / Nom','pc-item-msg':'Message',
+            'pc-tag-3':'Prestataire','pc-title-3':'Traitement via Formspree',
+            'pc-lbl-service':'Service','pc-lbl-objet':'Objet',
+            'pc-val-objet':'Réception et transmission des messages du formulaire de contact',
+            'pc-lbl-conservation':'Conservation',
+            'pc-val-conservation':'1 mois — suppression automatique après ce délai',
+            'pc-lbl-partage':'Partage',
+            'pc-val-partage':'Aucune donnée revendue ni partagée avec des tiers',
+            'pc-tag-4':'Vos droits','pc-title-4':'RGPD — Droits sur vos données',
+            'pc-text-4':'Conformément au RGPD, vous disposez des droits suivants :',
+            'pc-droit-1':"Droit d'accès à vos données",'pc-droit-2':'Droit de rectification',
+            'pc-droit-3':"Droit à l'effacement (droit à l'oubli)",'pc-droit-4':'Droit d\'opposition au traitement',
+            'pc-mail-lbl':'Pour exercer ces droits :',
+            'pc-tag-5':'Cookies','pc-title-5':'Gestion des cookies',
+            'pc-text-5':"Ce site utilise uniquement le stockage local (localStorage) pour mémoriser vos préférences (langue). Ces données restent sur votre appareil et ne sont pas transmises à des serveurs tiers. Aucun cookie tiers n'est déposé.",
+            'pc-tag-6':'Mise à jour','pc-title-6':'Dernière mise à jour',
+            'pc-text-6':'Cette politique de confidentialité a été mise à jour le 5 juin 2026.',
+            'pc-intro':"Dernière mise à jour : 05/06/2026\n\nLa présente politique de confidentialité a pour objectif d'informer les utilisateurs du site PORTFOLIO KERIANE SABAN sur la manière dont leurs données personnelles sont collectées, utilisées et protégées.",
+            'ml-intro':"Dernière mise à jour : 05/06/2026\n\nConformément aux dispositions des articles 6-III et 19 de la loi n°2004-575 du 21 juin 2004 pour la Confiance dans l'Économie Numérique (LCEN), il est précisé aux utilisateurs du site PORTFOLIO KERIANE SABAN l'identité des différents intervenants dans le cadre de sa réalisation et de son suivi.",
+            'pc-tag-fin':'Finalité de la collecte','pc-title-fin':'Utilisation des données',
+            'pc-text-fin':'Les données personnelles collectées sont utilisées exclusivement pour :',
+            'pc-fin-1':'Répondre à vos demandes de contact',
+            'pc-fin-2':'Échanger à propos de mes projets ou de mes services',
+            'pc-fin-3':"Tenir informé(e) l'utilisateur des actualités du portfolio (le cas échéant)",
+            'pc-fin-note':'Aucune de vos données ne sera vendue, cédée ou utilisée à des fins commerciales.'
+        },
+        en:{
+            'nav-accueil':'Home','nav-projets':'Projects','nav-contact':'Contact',
+            'dd-alt':'Internship','dd-univ':'My projects',
+            'hero-title':'LEGAL',
+            'tab-mentions':'LEGAL NOTICE','tab-politique':'PRIVACY POLICY',
+            'fl-lang':'LANGUAGE','fl-voice':'VOICE READING','voice-read':'Read page','voice-stop':'Stop',
+            'ml-tag-1':'Site editor','ml-title-1':'Publication manager',
+            'ml-lbl-nom':'Name','ml-lbl-statut':'Status','ml-lbl-contact':'Contact',
+            'ml-val-statut':'Student — BUT MMI, IUT de la Guadeloupe',
+            'ml-tag-2':'Hosting','ml-title-2':'Website host',
+            'ml-lbl-heberg':'Host','ml-lbl-adresse':'Address','ml-lbl-site':'Website',
+            'ml-tag-3':'Intellectual property','ml-title-3':'Rights & content',
+            'ml-text-3':'All content on this portfolio (texts, images, videos, design, code) is the exclusive property of Kériane SABAN unless otherwise stated. Any reproduction, distribution or use without prior authorization is prohibited.',
+            'ml-tag-4':'Liability','ml-title-4':'Limitation of liability',
+            'ml-text-4':"This site is a personal portfolio for non-commercial purposes. The publisher strives to keep information up to date but cannot guarantee the accuracy or completeness of all content. External links redirect to third-party websites for which the publisher cannot be held responsible.",
+            'ml-tag-5':'Applicable law','ml-title-5':'Jurisdiction',
+            'ml-text-5':'This site is subject to French law. In the event of a dispute, the French courts shall have sole jurisdiction.',
+            'pc-tag-1':'Introduction','pc-title-1':'Your privacy matters',
+            'pc-text-1':'This personal portfolio collects no browsing data, places no tracking cookies and uses no behavioral analysis tools. The only data collection occurs through the contact form.',
+            'pc-tag-2':'Data collected','pc-title-2':'Contact form',
+            'pc-text-2':'When you use the contact form, the following information is submitted and processed:',
+            'pc-item-email':'Email address','pc-item-nom':'First name / Last name','pc-item-msg':'Message',
+            'pc-tag-3':'Service provider','pc-title-3':'Processing via Formspree',
+            'pc-lbl-service':'Service','pc-lbl-objet':'Purpose',
+            'pc-val-objet':'Receiving and forwarding contact form messages',
+            'pc-lbl-conservation':'Retention',
+            'pc-val-conservation':'1 month — data is automatically deleted after this period',
+            'pc-lbl-partage':'Sharing',
+            'pc-val-partage':'No data is sold or shared with third parties',
+            'pc-tag-4':'Your rights','pc-title-4':'GDPR — Your data rights',
+            'pc-text-4':'In accordance with the GDPR, you have the following rights:',
+            'pc-droit-1':'Right of access to your data','pc-droit-2':'Right to rectification',
+            'pc-droit-3':'Right to erasure (right to be forgotten)','pc-droit-4':'Right to object to processing',
+            'pc-mail-lbl':'To exercise these rights:',
+            'pc-tag-5':'Cookies','pc-title-5':'Cookie management',
+            'pc-text-5':'This site only uses local storage (localStorage) to remember your preferences (language). This data stays on your device and is not transmitted to third-party servers. No third-party cookies are placed.',
+            'pc-tag-6':'Update','pc-title-6':'Last updated',
+            'pc-text-6':'This privacy policy was last updated on June 5, 2026.',
+            'pc-intro':'Last updated: 05/06/2026\n\nThis privacy policy aims to inform users of the PORTFOLIO KERIANE SABAN website about how their personal data is collected, used and protected.',
+            'ml-intro':'Last updated: 05/06/2026\n\nIn accordance with Articles 6-III and 19 of French Law No. 2004-575 of June 21, 2004 on Confidence in the Digital Economy (LCEN), users of the PORTFOLIO KERIANE SABAN website are informed of the identity of the various parties involved in its creation and monitoring.',
+            'pc-tag-fin':'Purpose of collection','pc-title-fin':'Use of data',
+            'pc-text-fin':'Personal data collected is used exclusively for:',
+            'pc-fin-1':'Responding to your contact requests',
+            'pc-fin-2':'Discussing my projects or services',
+            'pc-fin-3':'Keeping users informed of portfolio news (where applicable)',
+            'pc-fin-note':'None of your data will be sold, transferred or used for commercial purposes.'
+        },
+        es:{
+            'nav-accueil':'Inicio','nav-projets':'Proyectos','nav-contact':'Contacto',
+            'dd-alt':'Prácticas','dd-univ':'Mis proyectos',
+            'hero-title':'LEGAL',
+            'tab-mentions':'AVISO LEGAL','tab-politique':'POLÍTICA DE PRIVACIDAD',
+            'fl-lang':'IDIOMA','fl-voice':'LECTURA DE VOZ','voice-read':'Leer página','voice-stop':'Detener',
+            'ml-tag-1':'Editor del sitio','ml-title-1':'Responsable de publicación',
+            'ml-lbl-nom':'Nombre','ml-lbl-statut':'Condición','ml-lbl-contact':'Contacto',
+            'ml-val-statut':'Estudiante — BUT MMI, IUT de Guadalupe',
+            'ml-tag-2':'Alojamiento','ml-title-2':'Alojador del sitio',
+            'ml-lbl-heberg':'Alojador','ml-lbl-adresse':'Dirección','ml-lbl-site':'Sitio web',
+            'ml-tag-3':'Propiedad intelectual','ml-title-3':'Derechos y contenidos',
+            'ml-text-3':'Todos los contenidos de este portfolio (textos, imágenes, videos, diseño, código) son propiedad exclusiva de Kériane SABAN salvo indicación contraria. Queda prohibida cualquier reproducción, distribución o uso sin autorización previa.',
+            'ml-tag-4':'Responsabilidad','ml-title-4':'Limitación de responsabilidad',
+            'ml-text-4':"Este sitio es un portfolio personal sin fines comerciales. La editora se esfuerza por mantener la información actualizada pero no puede garantizar la exactitud de todos los contenidos. Los enlaces externos redirigen a sitios de terceros de los que la editora no puede ser responsable.",
+            'ml-tag-5':'Derecho aplicable','ml-title-5':'Jurisdicción',
+            'ml-text-5':'Este sitio está sujeto al derecho francés. En caso de litigio, los tribunales franceses serán los únicos competentes.',
+            'pc-tag-1':'Introducción','pc-title-1':'Su privacidad es importante',
+            'pc-text-1':'Este portfolio personal no recopila ningún dato de navegación, no instala cookies de seguimiento y no utiliza ninguna herramienta de análisis. La única recopilación de datos se produce a través del formulario de contacto.',
+            'pc-tag-2':'Datos recopilados','pc-title-2':'Formulario de contacto',
+            'pc-text-2':'Cuando utiliza el formulario de contacto, se transmiten y procesan los siguientes datos:',
+            'pc-item-email':'Dirección de correo electrónico','pc-item-nom':'Nombre / Apellido','pc-item-msg':'Mensaje',
+            'pc-tag-3':'Proveedor','pc-title-3':'Tratamiento a través de Formspree',
+            'pc-lbl-service':'Servicio','pc-lbl-objet':'Objeto',
+            'pc-val-objet':'Recepción y transmisión de los mensajes del formulario de contacto',
+            'pc-lbl-conservation':'Conservación',
+            'pc-val-conservation':'1 mes — los datos se eliminan automáticamente tras este plazo',
+            'pc-lbl-partage':'Compartición',
+            'pc-val-partage':'Ningún dato es revendido ni compartido con terceros',
+            'pc-tag-4':'Sus derechos','pc-title-4':'RGPD — Derechos sobre sus datos',
+            'pc-text-4':'De conformidad con el RGPD, usted dispone de los siguientes derechos:',
+            'pc-droit-1':'Derecho de acceso a sus datos','pc-droit-2':'Derecho de rectificación',
+            'pc-droit-3':'Derecho de supresión (derecho al olvido)','pc-droit-4':'Derecho de oposición al tratamiento',
+            'pc-mail-lbl':'Para ejercer estos derechos:',
+            'pc-tag-5':'Cookies','pc-title-5':'Gestión de cookies',
+            'pc-text-5':'Este sitio solo utiliza almacenamiento local (localStorage) para recordar sus preferencias (idioma). Estos datos permanecen en su dispositivo y no se transmiten a servidores de terceros.',
+            'pc-tag-6':'Actualización','pc-title-6':'Última actualización',
+            'pc-text-6':'Esta política de privacidad fue actualizada el 5 de junio de 2026.',
+            'pc-intro':'Última actualización: 05/06/2026\n\nEsta política de privacidad tiene como objetivo informar a los usuarios del sitio PORTFOLIO KERIANE SABAN sobre la manera en que sus datos personales son recopilados, utilizados y protegidos.',
+            'ml-intro':'Última actualización: 05/06/2026\n\nDe conformidad con los artículos 6-III y 19 de la Ley n°2004-575 de 21 de junio de 2004 para la Confianza en la Economía Digital (LCEN), se informa a los usuarios del sitio PORTFOLIO KERIANE SABAN de la identidad de los diferentes intervinientes en el marco de su realización y seguimiento.',
+            'pc-tag-fin':'Finalidad de la recopilación','pc-title-fin':'Uso de los datos',
+            'pc-text-fin':'Los datos personales recopilados se utilizan exclusivamente para:',
+            'pc-fin-1':'Responder a sus solicitudes de contacto',
+            'pc-fin-2':'Intercambiar sobre mis proyectos o servicios',
+            'pc-fin-3':'Mantener informado al usuario sobre las novedades del portfolio (en su caso)',
+            'pc-fin-note':'Ninguno de sus datos será vendido, cedido ni utilizado con fines comerciales.'
+        }
+    };
+
+    function applyTU(lang){
+        curLang=lang;localStorage.setItem('lang',lang);var t=TU[lang];
+        ['hero-title','fl-lang','fl-voice',
+         'nav-accueil','nav-contact','dd-alt','dd-univ',
+         'ml-tag-1','ml-title-1','ml-lbl-nom','ml-lbl-statut','ml-lbl-contact','ml-val-statut',
+         'ml-tag-2','ml-title-2','ml-lbl-heberg','ml-lbl-adresse','ml-lbl-site',
+         'ml-tag-3','ml-title-3','ml-text-3',
+         'ml-tag-4','ml-title-4','ml-text-4',
+         'ml-tag-5','ml-title-5','ml-text-5',
+         'pc-tag-1','pc-title-1','pc-text-1',
+         'pc-tag-2','pc-title-2','pc-text-2',
+         'pc-item-email','pc-item-nom','pc-item-msg',
+         'pc-tag-3','pc-title-3','pc-lbl-service','pc-lbl-objet','pc-val-objet',
+         'pc-lbl-conservation','pc-lbl-partage','pc-val-partage',
+         'pc-tag-4','pc-title-4','pc-text-4',
+         'pc-droit-1','pc-droit-2','pc-droit-3','pc-droit-4',
+         'pc-tag-5','pc-title-5','pc-text-5',
+         'pc-tag-6','pc-title-6','pc-text-6',
+         'pc-tag-fin','pc-title-fin','pc-text-fin','pc-fin-1','pc-fin-2','pc-fin-3','pc-fin-note'
+        ].forEach(function(id){var el=document.getElementById(id);if(el&&t[id]!==undefined)el.textContent=t[id];});
+
+        /* pc-val-conservation avec strong */
+        var cv=document.getElementById('pc-val-conservation');
+        if(cv){
+            var parts=t['pc-val-conservation'].split(' — ');
+            cv.innerHTML='<strong>'+parts[0]+'</strong>'+(parts[1]?' — '+parts[1]:'');
+        }
+        /* Mail label */
+        var ml=document.getElementById('pc-contact-mail');
+        if(ml)ml.innerHTML=(t['pc-mail-lbl']||'Pour exercer ces droits :')+'&nbsp;<strong>sabankeriane42@gmail.com</strong>';
+        /* Onglets */
+        var tm=document.getElementById('tab-mentions');if(tm)tm.textContent=t['tab-mentions'];
+        var sm=document.getElementById('sel-mentions');if(sm)sm.textContent=t['tab-mentions'];
+        var sp=document.getElementById('sel-politique');if(sp)sp.textContent=t['tab-politique'];
+        var tp=document.getElementById('tab-politique');if(tp)tp.textContent=t['tab-politique'];
+        /* nav-projets */
+        var np=document.getElementById('nav-projets');if(np)np.textContent=t['nav-projets'];
+        /* Intros avec saut de ligne */
+        ['ml-intro','pc-intro'].forEach(function(id){
+            var el=document.getElementById(id);
+            if(el&&t[id])el.innerHTML=t[id].replace(/\n\n/g,'<br><br>').replace('PORTFOLIO KERIANE SABAN','<strong>PORTFOLIO KERIANE SABAN</strong>');
+        });
+        /* Vocal */
+        if(!ttsOn){var vl=document.getElementById('voiceLabel');if(vl)vl.textContent=t['voice-read'];}
+        /* Boutons langue */
+        document.querySelectorAll('.float-lang-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===lang);});
+    }
+
+    document.querySelectorAll('.float-lang-btn').forEach(function(b){
+        b.addEventListener('click',function(){applyTU(b.getAttribute('data-lang'));});
+    });
+
+    /* FLOAT */
+    var floatBtn=document.getElementById('floatBtn'),floatPanel=document.getElementById('floatPanel');
+    floatBtn.addEventListener('click',function(e){e.stopPropagation();floatPanel.hidden=!floatPanel.hidden;});
+    floatPanel.addEventListener('click',function(e){e.stopPropagation();});
+    document.addEventListener('click',function(){floatPanel.hidden=true;});
+
+    /* VOCAL */
+    document.getElementById('voiceBtn').addEventListener('click',function(){
+        if(!('speechSynthesis' in window))return;
+        var t=TU[curLang];
+        if(ttsOn){window.speechSynthesis.cancel();ttsOn=false;document.getElementById('voiceIcon').textContent='🔊';document.getElementById('voiceLabel').textContent=t['voice-read'];return;}
+        var u=new SpeechSynthesisUtterance(document.querySelector('main').innerText.trim());
+        u.lang=curLang==='en'?'en-US':curLang==='es'?'es-ES':'fr-FR';u.rate=0.92;
+        u.onend=function(){ttsOn=false;document.getElementById('voiceIcon').textContent='🔊';document.getElementById('voiceLabel').textContent=TU[curLang]['voice-read'];};
+        window.speechSynthesis.speak(u);ttsOn=true;
+        document.getElementById('voiceIcon').textContent='⏹';
+        document.getElementById('voiceLabel').textContent=t['voice-stop'];
+    });
+
+    /* SELECT MOBILE ONGLETS */
+    var tabsSel = document.getElementById('tabsSelect');
+    if(tabsSel){
+        tabsSel.addEventListener('change', function(){
+            var val = this.value;
+            document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.toggle('active', b.getAttribute('data-tab')===val);});
+            document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+            document.getElementById('panel-'+val).classList.add('active');
+        });
+    }
+
+    /* INIT */
+    applyTU(curLang);
+    </script>
+</body>
+</html>

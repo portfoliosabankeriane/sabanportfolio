@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>BUT MMI — Kériane Saban</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark');})();</script>
+    <style>
+        @font-face { font-family:'CustomFont'; src:url('TYPO/Sprite Graffiti.otf') format('opentype'); }
+        :root { --blue:#2b6fff; --nav:88px; --tr:.3s ease; }
+        *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; overflow-x:hidden; }
+        html,body { font-family:'IBM Plex Mono',monospace; background:#000; color:#fff; overflow-x:hidden; }
+
+        /* ── NAVBAR ── */
+        .navbar { position:fixed; top:0; left:0; right:0; height:var(--nav); z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:0 clamp(1.2rem,5vw,3.5rem); background:transparent; border-bottom:1px solid transparent; transition:background var(--tr); }
+        .navbar.scrolled { background:rgba(6,9,26,.92); backdrop-filter:blur(18px); border-bottom-color:rgba(255,255,255,.07); }
+        .nav-logo { display:flex; align-items:center; gap:.5rem; text-decoration:none; }
+        .logo-img { width:54px; height:54px; object-fit:contain; }
+        .nav-brand { font-family:'CustomFont','IBM Plex Mono',monospace; font-size:1.1rem; letter-spacing:.22em; color:#fff; }
+        .nav-links { display:flex; align-items:center; gap:2.8rem; }
+        .nav-item { font-size:1rem; letter-spacing:.14em; color:#fff; font-weight:500; text-decoration:none; transition:opacity var(--tr); }
+        .nav-item:hover { opacity:.6; }
+        .dropdown { position:relative; }
+        .dropdown-trigger { display:flex; align-items:center; gap:.35rem; background:none; border:none; font-family:'IBM Plex Mono',monospace; font-size:1rem; letter-spacing:.14em; font-weight:500; color:#fff; cursor:pointer; transition:opacity var(--tr); }
+        .dropdown-trigger:hover { opacity:.6; }
+        .chevron { transition:transform var(--tr); }
+        .dropdown-trigger[aria-expanded=true] .chevron { transform:rotate(180deg); }
+        .dropdown-menu { position:absolute; top:calc(100% + 1rem); left:50%; transform:translateX(-50%) translateY(-8px); background:#111828; border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:.5rem 0; min-width:165px; opacity:0; pointer-events:none; transition:opacity .22s,transform .22s; box-shadow:0 14px 44px rgba(0,0,0,.5); list-style:none; z-index:600; }
+        .dropdown-menu.open { opacity:1; pointer-events:auto; transform:translateX(-50%) translateY(0); }
+        .dropdown-menu li a { display:block; padding:.75rem 1.5rem; font-size:.95rem; letter-spacing:.1em; color:#fff; text-decoration:none; transition:background var(--tr); }
+        .dropdown-menu li a:hover { background:#1a2438; }
+        .dropdown-menu li a.active { color:var(--blue); }
+        .nav-controls { flex-shrink:0; }
+        .ctrl-btn { background:none; border:2px solid #fff; border-radius:24px; padding:.5rem 1.5rem; font-family:'IBM Plex Mono',monospace; font-size:.85rem; letter-spacing:.16em; color:#fff; cursor:pointer; transition:background var(--tr); }
+        .ctrl-btn:hover { background:rgba(255,255,255,.15); }
+        .burger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:4px; }
+        .burger span { display:block; width:24px; height:2px; background:#fff; transition:all .3s; transform-origin:center; }
+        .burger.active span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+        .burger.active span:nth-child(2) { opacity:0; }
+        .burger.active span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+        .theme-mobile-btn { display:none; }
+
+        /* ── HERO ── */
+        .hero { position:relative; height:100svh; min-height:600px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; }
+        .hero-bg { position:absolute; inset:0; }
+        .hero-bg img { width:100%; height:100%; object-fit:cover; filter:brightness(.65); }
+        .hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom,rgba(0,0,0,.1),rgba(6,9,26,.5)); }
+        .hero-stars { position:absolute; inset:0; pointer-events:none; z-index:1; }
+        .hero-star { position:absolute; border-radius:50%; background:#fff; box-shadow:0 0 2px 1px rgba(255,255,255,.3); animation:starTwinkle var(--dur,3s) ease-in-out infinite; animation-delay:var(--delay,0s); }
+        .hero-content { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; }
+        .projets-title-wrap { display:flex; flex-direction:column; align-items:center; line-height:.9; }
+        .projets-title-line { font-family:'CustomFont','IBM Plex Mono',monospace; font-size:clamp(4.5rem,14vw,12rem); color:#fff; letter-spacing:-.01em; display:flex; align-items:center; }
+        .projets-title-line.blue { font-size:clamp(5rem,18vw,15rem); color:var(--blue); opacity:0; transform:translateY(40px); animation:jetsRise 1s cubic-bezier(.22,1,.36,1) .4s forwards; }
+        @keyframes jetsRise { to{opacity:1;transform:translateY(0)} }
+        .smiley-o { height:.9em; width:auto; display:inline-block; vertical-align:middle; margin:0 .08em; }
+        .scroll-hint { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:.5rem; animation:fadeIn .8s ease 1.2s both; }
+        .scroll-hint-text { font-size:.58rem; letter-spacing:.3em; text-transform:uppercase; color:#fff; }
+        .scroll-hint-line { width:1px; height:48px; background:linear-gradient(to bottom,rgba(43,111,255,.7),transparent); }
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        @keyframes starTwinkle { 0%,100%{opacity:.08;transform:scale(1)} 50%{opacity:.55;transform:scale(1.2)} }
+
+        /* ── SECTION FORMATION ── */
+        .form-section { background: radial-gradient(ellipse at 50% 50%, #0d1a52 0%, #060d2e 40%, #010408 80%, #000 100%); position:relative; overflow:hidden; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:2.5rem clamp(1.5rem,6vw,6rem) 8rem; }
+        .form-stars { position:absolute; inset:0; pointer-events:none; z-index:0; }
+        .form-star { position:absolute; border-radius:50%; background:#fff; box-shadow:0 0 2px 1px rgba(255,255,255,.3); animation:starTwinkle var(--dur,3s) ease-in-out infinite; animation-delay:var(--delay,0s); }
+        .form-graffiti { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+        .form-graffiti span { position:absolute; font-family:'CustomFont',monospace; color:rgba(255,255,255,.04); white-space:nowrap; user-select:none; line-height:1; }
+        .form-layout { display:flex; flex-direction:column; gap:3rem; width:100%; max-width:1100px; margin:0 auto; position:relative; z-index:1; }
+
+        /* Barre onglets */
+        .form-tabs { display:flex; flex-direction:row; align-items:center; justify-content:center; gap:.3rem; background:rgba(10,14,40,.85); backdrop-filter:blur(12px); border-radius:50px; padding:.4rem; flex-shrink:0; width:fit-content; margin:0 auto; border:1px solid rgba(255,255,255,.08); box-shadow:0 4px 24px rgba(0,0,0,.4); }
+        .form-tab { height:40px; border-radius:40px; border:none; background:transparent; color:rgba(255,255,255,.6); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:.72rem; letter-spacing:.12em; font-family:'IBM Plex Mono',monospace; font-weight:600; padding:0 1.1rem; white-space:nowrap; transition:background .2s,color .2s; }
+        .form-tab.active { background:var(--blue); color:#fff; box-shadow:0 4px 16px rgba(43,111,255,.4); }
+        .form-tab:hover { color:#fff; background:rgba(255,255,255,.08); }
+
+        /* Select mobile */
+        .form-tabs-select-wrap { display:none !important; width:100%; }
+        .form-tabs-select-inner { position:relative; width:100%; }
+        .form-tabs-select { width:100%; appearance:none; -webkit-appearance:none; background:rgba(10,14,40,.85); border:1px solid rgba(255,255,255,.15); border-radius:14px; padding:.75rem 3rem .75rem 1.2rem; font-family:'IBM Plex Mono',monospace; font-size:.78rem; letter-spacing:.1em; color:#fff; cursor:pointer; outline:none; }
+        .form-tabs-select-arrow { position:absolute; right:1rem; top:50%; transform:translateY(-50%); color:rgba(255,255,255,.5); pointer-events:none; font-size:.9rem; }
+
+        /* Contenu */
+        .form-content { flex:1; display:flex; flex-direction:column; justify-content:center; min-width:0; }
+        .form-panel { display:none !important; width:100%; }
+        .form-panel.active { display:flex !important; align-items:center; gap:5rem; width:100%; padding:2rem 0; }
+
+        /* Panneau formation */
+        .form-panel-left { flex:1; display:flex; flex-direction:column; gap:1.4rem; max-width:520px; }
+        .form-panel-title { font-family:'CustomFont','IBM Plex Mono',monospace; font-size:clamp(2rem,4vw,4rem); color:#fff; line-height:1.05; }
+        .form-panel-title span { color:var(--blue); }
+        .form-panel-desc { font-size:clamp(.88rem,1.3vw,1.05rem); line-height:1.9; color:#fff; }
+        .form-panel-right { flex-shrink:0; display:flex; align-items:center; justify-content:center; margin-left:auto; padding-left:2rem; }
+        .form-panel-img { width:clamp(200px,22vw,320px); height:auto; border-radius:50%; display:block; }
+        .form-typewriter-wrap { display:inline-flex; align-items:center; background:rgba(43,111,255,.12); border:1px solid rgba(43,111,255,.35); border-radius:10px; padding:.55rem 1.3rem; min-width:240px; min-height:2.8rem; overflow:hidden; }
+        .form-typewriter { font-family:'IBM Plex Mono',monospace; font-size:clamp(.95rem,1.5vw,1.15rem); font-weight:600; color:#fff; letter-spacing:.1em; text-transform:uppercase; display:inline-block; }
+        .form-typewriter.fade-in { animation:wordFadeIn .4s cubic-bezier(.22,1,.36,1) forwards; }
+        .form-typewriter.fade-out { animation:wordFadeOut .3s ease forwards; }
+        @keyframes wordFadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes wordFadeOut { from{opacity:1;transform:translateY(0)} to{opacity:0;transform:translateY(-12px)} }
+
+        /* ── GRILLE PROJETS (tous onglets) ── */
+        .exp-panel { display:flex; flex-direction:column; align-items:center; width:100%; gap:0; }
+        .exp-title { font-family:'CustomFont','IBM Plex Mono',monospace; font-size:clamp(2.2rem,4.5vw,4rem); color:#fff; text-align:center; width:100%; margin-bottom:1.8rem; }
+        .exp-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; width:100%; }
+        .exp-grid.grid-3 { grid-template-columns:repeat(3,1fr); max-width:850px; margin:0 auto; }
+        .exp-grid.grid-3 .p-card { aspect-ratio:3/4 !important; }
+        .exp-dots { display:flex; justify-content:center; gap:.5rem; margin-top:1.4rem; }
+        .exp-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.25); border:none; cursor:pointer; transition:background .2s,transform .2s; padding:0; }
+        .exp-dot.active { background:#fff; transform:scale(1.3); }
+        .exp-nav { display:flex; justify-content:center; gap:.8rem; margin-top:1rem; }
+        .exp-nav-btn { width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); color:#fff; font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+        .exp-nav-btn:hover { background:var(--blue); border-color:var(--blue); }
+        .exp-nav-btn:disabled { opacity:.3; cursor:default; }
+
+        /* ── CARTES ── */
+        .p-card { position:relative; border-radius:18px; overflow:hidden; cursor:pointer; aspect-ratio:3/2; background:#111828; transition:transform .3s ease,box-shadow .3s ease; }
+        .p-card:hover { transform:translateY(-6px); box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 2px var(--blue); }
+        .p-card-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease; }
+        .p-card:hover .p-card-img { transform:scale(1.04); }
+        .p-card::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.75) 100%); border-radius:18px; pointer-events:none; }
+        .p-card-cat { position:absolute; top:.8rem; left:.8rem; z-index:2; background:rgba(0,0,0,.45); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.2); border-radius:999px; padding:.22rem .7rem; font-size:.52rem; letter-spacing:.18em; text-transform:uppercase; color:#fff; }
+        .p-card-body { position:absolute; bottom:0; left:0; right:0; z-index:2; padding:1rem 1rem .9rem; display:flex; flex-direction:column; gap:.5rem; }
+        .p-card-title { font-size:clamp(.75rem,1.1vw,.9rem); font-weight:700; color:#fff; line-height:1.25; }
+        .p-card-btn { display:inline-flex; align-items:center; gap:.4rem; padding:.35rem .9rem; background:#fff; border:none; border-radius:999px; font-family:'IBM Plex Mono',monospace; font-size:.54rem; font-weight:700; letter-spacing:.1em; color:#111; cursor:pointer; width:fit-content; transition:background .2s,transform .15s; }
+        .p-card-btn:hover { background:#e8eaf6; transform:scale(1.03); }
+
+        /* ── MODALE ── */
+        .modal-ov { position:fixed; inset:0; z-index:9000; background:rgba(0,0,0,.9); backdrop-filter:blur(20px); display:none; align-items:center; justify-content:center; padding:1.5rem; opacity:0; transition:opacity .3s; }
+        .modal-ov.open { display:flex; }
+        .modal-ov.vis { opacity:1; }
+        .modal-box { display:flex; gap:2.8rem; width:100%; max-width:900px; max-height:90vh; align-items:flex-start; position:relative; }
+        .modal-img-w { flex-shrink:0; width:55%; }
+        .modal-img-carousel { position:relative; width:100%; overflow:hidden; border-radius:16px; }
+        .modal-carousel-track { display:flex; transition:transform .4s cubic-bezier(.4,0,.2,1); }
+        .modal-carousel-slide { flex-shrink:0; width:100%; }
+        .modal-carousel-slide img { width:100%; border-radius:16px; object-fit:contain; display:block; max-height:82vh; min-height:320px; }
+        .modal-carousel-btns { position:absolute; top:50%; left:0; right:0; transform:translateY(-50%); display:flex; justify-content:space-between; pointer-events:none; padding:0 .6rem; }
+        .modal-carousel-btn { pointer-events:auto; width:32px; height:32px; border-radius:50%; background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.25); color:#fff; font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+        .modal-carousel-btn:hover { background:var(--blue); }
+        .modal-carousel-dots { display:flex; justify-content:center; gap:.45rem; margin-top:.6rem; }
+        .modal-carousel-dot { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.25); cursor:pointer; transition:background .2s; border:none; }
+        .modal-carousel-dot.active { background:var(--blue); }
+        .modal-info { flex:1; display:flex; flex-direction:column; gap:.75rem; padding-top:.5rem; overflow-y:auto; max-height:72vh; padding-right:.5rem; }
+        .modal-cat { font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; color:var(--blue); }
+        .modal-title { font-family:'CustomFont','IBM Plex Mono',monospace; font-size:2.8rem; color:#fff; line-height:1.1; }
+        .modal-desc { font-size:1.05rem; line-height:2; color:#fff; }
+        .modal-section-label { font-size:.65rem; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-top:.5rem; }
+        .modal-tags { display:flex; flex-wrap:wrap; gap:.5rem; }
+        .modal-tag { font-size:.85rem; letter-spacing:.1em; border:1px solid rgba(43,111,255,.4); border-radius:999px; padding:.32rem 1rem; color:#fff; background:rgba(43,111,255,.2); }
+        .modal-collaborators { font-size:.95rem; color:#fff; line-height:1.7; }
+        .modal-vid-btn { display:inline-flex; align-items:center; gap:.4rem; padding:.45rem 1.1rem; border:1px solid rgba(43,111,255,.4); border-radius:999px; color:var(--blue); text-decoration:none; font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; transition:background .2s,color .2s; }
+        .modal-vid-btn:hover { background:var(--blue); color:#fff; }
+        .modal-close { position:absolute; top:-.5rem; right:-.5rem; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); cursor:pointer; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1rem; transition:background .2s; }
+        .modal-close:hover { background:rgba(255,255,255,.22); }
+
+        /* ── FOOTER ── */
+        .site-footer { background:#000; border-top:1px solid rgba(255,255,255,.07); padding:2.5rem clamp(1.5rem,6vw,5rem); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1rem; }
+        .footer-arrow { background:none; border:1px solid rgba(255,255,255,.4); border-radius:50%; width:38px; height:38px; display:flex; align-items:center; justify-content:center; color:#fff; cursor:pointer; font-size:1rem; transition:background .2s,border-color .2s; justify-self:start; }
+        .footer-arrow:hover { background:var(--blue); border-color:var(--blue); }
+        .footer-copy { font-size:.78rem; letter-spacing:.08em; color:#fff; text-decoration:none; text-align:center; justify-self:center; transition:color .2s; }
+        .footer-copy:hover { color:var(--blue); }
+        .footer-socials { display:flex; align-items:center; gap:1.4rem; justify-self:end; padding-right:4rem; }
+        .footer-social { color:#fff; display:flex; align-items:center; transition:color .2s,transform .2s; }
+        .footer-social svg { width:26px; height:26px; }
+        .footer-social:hover { color:var(--blue); transform:translateY(-3px); }
+
+        /* ── FLOAT WIDGET ── */
+        .float-widget { position:fixed; bottom:2rem; right:1.5rem; z-index:8000; display:flex; flex-direction:column; align-items:flex-end; gap:.8rem; }
+        .float-btn { width:48px; height:48px; border-radius:50%; background:var(--blue); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(43,111,255,.5); font-size:1.1rem; color:#fff; transition:transform .25s; }
+        .float-btn:hover { transform:scale(1.08); }
+        .float-panel { background:#111828; border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:1.2rem; width:200px; box-shadow:0 12px 40px rgba(0,0,0,.5); display:flex; flex-direction:column; gap:1rem; }
+        .float-panel[hidden] { display:none; }
+        .float-lbl { font-size:.58rem; letter-spacing:.2em; color:rgba(255,255,255,.35); margin-bottom:.4rem; }
+        .float-divider { height:1px; background:rgba(255,255,255,.08); }
+        .float-lang-btns { display:flex; gap:.4rem; }
+        .float-lang-btn { flex:1; border-radius:8px; padding:.38rem 0; font-family:'IBM Plex Mono',monospace; font-size:.7rem; cursor:pointer; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.06); color:rgba(255,255,255,.5); transition:all .2s; }
+        .float-lang-btn.active { background:var(--blue); border-color:var(--blue); color:#fff; }
+        .float-voice-btn { display:flex; align-items:center; gap:.5rem; width:100%; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:8px; padding:.45rem .85rem; font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:rgba(255,255,255,.65); cursor:pointer; transition:all .2s; }
+        .float-voice-btn:hover { border-color:var(--blue); color:#fff; }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:768px) {
+            .nav-controls { display:none; }
+            .burger { display:flex; }
+            .theme-mobile-btn { display:flex; background:none; border:2px solid rgba(255,255,255,.4); border-radius:24px; padding:.4rem 1.2rem; font-family:'IBM Plex Mono',monospace; font-size:.82rem; letter-spacing:.15em; color:#fff; cursor:pointer; }
+            .nav-links { position:fixed; top:var(--nav); left:0; right:0; background:rgba(6,9,26,.98)!important; flex-direction:column; align-items:flex-start; padding:2rem; gap:1.5rem; z-index:490; border-bottom:1px solid rgba(43,111,255,.2); display:none; }
+            .nav-links.open { display:flex; }
+            .nav-links .dropdown-menu { position:static; transform:none; opacity:1; pointer-events:auto; box-shadow:none; background:rgba(255,255,255,.06); width:100%; margin-top:.5rem; display:none; }
+            .nav-links .dropdown-menu.open { display:block; }
+            .form-layout { gap:1.5rem; }
+            .form-tabs { display:none !important; }
+            .form-tabs-select-wrap { display:block !important; }
+            .form-panel.active { flex-direction:column; align-items:flex-start; padding:1rem 0; }
+            .form-panel-right { width:100%; }
+            .form-panel-img { width:160px; margin:0 auto; }
+            .form-panel-left { max-width:100%; }
+            .exp-grid { grid-template-columns:1fr !important; gap:.8rem; max-width:100%; }
+            .exp-grid.grid-3 { grid-template-columns:repeat(3,1fr); max-width:850px; margin:0 auto; }
+        .exp-grid.grid-3 .p-card { aspect-ratio:3/4 !important; }
+            .modal-box { flex-direction:column; gap:1.2rem; }
+            .modal-img-w { width:100% !important; }
+            .modal-info { max-height:none; }
+            .site-footer { display:flex!important; flex-direction:column!important; align-items:center!important; gap:1rem!important; padding:2rem 1.2rem!important; }
+            .footer-socials { padding-right:0!important; }
+        }
+        @media(max-width:480px) {
+            .form-section { padding:2rem .8rem 5rem; }
+            .exp-grid, .exp-grid.grid-3 { grid-template-columns:repeat(3,1fr); max-width:850px; margin:0 auto; }
+        }
+
+        .form-section-wall { position:absolute; inset:0; pointer-events:none; z-index:0; background:url('IMAGE/WALL.webp') center/cover no-repeat; opacity:.04; }
+
+        [data-theme=light] body {
+            background: #f4f2ed;
+            color: #111;
+        }
+        [data-theme=light] .main-tab {
+            color: rgba(0,0,0,.6);
+            border-color: var(--blue);
+        }
+        [data-theme=light] .main-tab.active {
+            background: var(--blue);
+            color: #fff;
+        }
+        [data-theme=light] .main-tab:hover:not(.active) {
+            background: rgba(43,111,255,.12);
+            color: #111;
+        }
+
+        [data-theme=light] .form-section {
+            background: radial-gradient(ellipse at 50% 50%, #d0dcff 0%, #e8edf8 50%, #f0f2f8 80%);
+        }
+
+        [data-theme=light] .form-graffiti span {
+            color: rgba(0, 0, 50, .04);
+        }
+
+        [data-theme=light] .form-tabs {
+            background: rgba(10, 14, 40, .9);
+            border-color: rgba(255, 255, 255, .12);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, .4);
+        }
+
+        [data-theme=light] .form-tab {
+            color: #fff;
+        }
+
+        [data-theme=light] .form-tab:hover {
+            color: #fff;
+            background: rgba(43, 111, 255, .2);
+        }
+
+        [data-theme=light] .form-tabs-select {
+            background: rgba(240, 242, 248, .9);
+            border-color: rgba(0, 0, 0, .12);
+            color: #111;
+        }
+
+        [data-theme=light] .form-tabs-select-arrow {
+            color: rgba(0, 0, 0, .4);
+        }
+
+        [data-theme=light] .form-panel-title {
+            color: #0a1560;
+        }
+
+        [data-theme=light] .form-panel-desc {
+            color: #111;
+        }
+
+        [data-theme=light] .form-typewriter-wrap {
+            background: rgba(43, 111, 255, .1);
+            border-color: rgba(43, 111, 255, .3);
+        }
+
+        [data-theme=light] .form-typewriter {
+            color: #0a1560;
+        }
+
+        [data-theme=light] .exp-title {
+            color: #0a1560;
+        }
+
+        [data-theme=light] .exp-dot {
+            background: rgba(0, 0, 0, .2);
+        }
+
+        [data-theme=light] .exp-dot.active {
+            background: var(--blue);
+        }
+
+        [data-theme=light] .exp-nav-btn {
+            background: rgba(0, 0, 0, .07);
+            border-color: rgba(0, 0, 0, .2);
+            color: #111;
+        }
+
+        [data-theme=light] .exp-nav-btn:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff;
+        }
+
+        [data-theme=light] .site-footer {
+            background: #f4f2ed;
+            border-top-color: rgba(26, 35, 126, .1);
+        }
+
+        [data-theme=light] .footer-arrow {
+            color: #1a237e;
+            border-color: rgba(26, 35, 126, .3);
+        }
+
+        [data-theme=light] .footer-copy {
+            color: #1a237e;
+        }
+
+        [data-theme=light] .footer-social {
+            color: #1a237e;
+        }
+
+        [data-theme=light] .float-panel {
+            background: #fff;
+            border-color: rgba(0, 0, 0, .1);
+        }
+
+        [data-theme=light] .float-lbl {
+            color: rgba(0, 0, 0, .4);
+        }
+
+        [data-theme=light] .float-lang-btn {
+            background: rgba(0, 0, 0, .05);
+            border-color: rgba(0, 0, 0, .1);
+            color: rgba(0, 0, 0, .5);
+        }
+
+        [data-theme=light] .float-lang-btn.active {
+            background: var(--blue);
+            color: #fff;
+            border-color: var(--blue);
+        }
+
+        [data-theme=light] .float-voice-btn {
+            background: rgba(0, 0, 0, .04);
+            border-color: rgba(0, 0, 0, .1);
+            color: rgba(0, 0, 0, .6);
+        }
+
+        .exp-grid .p-card { aspect-ratio:4/5; }
+        .exp-grid.grid-3 .p-card { aspect-ratio:3/5; }
+
+
+        @media(max-width:768px) {
+            .modal-close:not(.modal-close-mobile) { display: none !important; }
+            .modal-close-mobile {
+                position: absolute !important;
+                top: -.5rem !important;
+                right: -.5rem !important;
+                width: 36px !important;
+                height: 36px !important;
+                min-width: 36px !important;
+                max-width: 36px !important;
+                min-height: 36px !important;
+                max-height: 36px !important;
+                border-radius: 50% !important;
+                background: rgba(255,255,255,.1) !important;
+                border: 1px solid rgba(255,255,255,.2) !important;
+                cursor: pointer !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                color: #fff !important;
+                font-size: 1rem !important;
+                padding: 0 !important;
+                box-sizing: border-box !important;
+                z-index: 10 !important;
+            }
+        }
+        @media(min-width:769px) {
+            .modal-close-mobile { display: none !important; }
+        }
+
+        /* ── ONGLETS PRINCIPAUX ── */
+        .main-tabs {
+            display: flex;
+            gap: .6rem;
+            justify-content: center;
+            margin-bottom: .8rem;
+            margin-top: 3.5rem;
+            position: relative;
+            z-index: 2;
+        }
+        .main-tab {
+            padding: .55rem 2rem;
+            border-radius: 10px;
+            border: 2px solid var(--blue);
+            background: transparent;
+            color: rgba(255,255,255,.6);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            letter-spacing: .14em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .25s, color .25s;
+        }
+        .main-tab.active {
+            background: var(--blue);
+            color: #fff;
+            box-shadow: 0 4px 18px rgba(43,111,255,.4);
+        }
+        .main-tab:hover:not(.active) {
+            background: rgba(43,111,255,.15);
+            color: #fff;
+        }
+
+        /* Select mobile perso */
+        .perso-tabs-select-wrap {
+            display: none;
+            width: 100%;
+            margin-bottom: 1.8rem;
+        }
+        .perso-tabs-select-inner { position: relative; width: 100%; }
+        .perso-tabs-select {
+            width: 100%;
+            appearance: none;
+            -webkit-appearance: none;
+            background: rgba(10,14,40,.85);
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 14px;
+            padding: .75rem 3rem .75rem 1.2rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            letter-spacing: .1em;
+            color: #fff;
+            cursor: pointer;
+            outline: none;
+        }
+        [data-theme=light] .perso-tabs-select {
+            background: rgba(240,242,248,.9);
+            border-color: rgba(0,0,0,.12);
+            color: #111;
+        }
+        .perso-tabs-select-arrow {
+            position: absolute; right: 1rem; top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,.5);
+            pointer-events: none; font-size: .9rem;
+        }
+        [data-theme=light] .perso-tabs-select-arrow { color: rgba(0,0,0,.4); }
+
+        /* ── SECTION PERSO ── */
+        .perso-panel { display: none; width: 100%; }
+        .perso-panel.active { display: block; }
+
+        /* Sous-onglets perso */
+        .perso-tabs {
+            display: flex;
+            gap: .3rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            background: rgba(10,14,40,.85);
+            backdrop-filter: blur(12px);
+            border-radius: 50px;
+            padding: .4rem;
+            width: fit-content;
+            margin: 0 auto 2.5rem;
+            border: 1px solid rgba(255,255,255,.08);
+            box-shadow: 0 4px 24px rgba(0,0,0,.4);
+        }
+        .perso-tab {
+            height: 40px;
+            border-radius: 40px;
+            border: none;
+            background: transparent;
+            color: rgba(255,255,255,.6);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .72rem;
+            letter-spacing: .12em;
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 600;
+            padding: 0 1.2rem;
+            white-space: nowrap;
+            transition: background .2s, color .2s;
+        }
+        .perso-tab.active {
+            background: var(--blue);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(43,111,255,.4);
+        }
+        .perso-tab:hover:not(.active) {
+            color: #fff;
+            background: rgba(255,255,255,.08);
+        }
+
+        /* Grille perso */
+        .perso-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Carte perso — carré simple cliquable */
+        .pp-card {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 3/4;
+            background: #111828;
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+        .pp-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,.6), 0 0 0 2px var(--blue);
+        }
+        .pp-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .4s ease;
+        }
+        .pp-card:hover img { transform: scale(1.05); }
+        .pp-card::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,.6) 100%);
+            pointer-events: none;
+        }
+
+        @media(max-width:768px) {
+            .main-tabs {
+                flex-direction: column;
+                align-items: stretch;
+                gap: .4rem;
+                margin-bottom: .6rem;
+            }
+            .main-tab { text-align: center; padding: .6rem 1rem; }
+            .perso-tabs { display: none !important; width: 100%; }
+            .perso-tabs-select-wrap { display: block !important; }
+            .perso-grid { grid-template-columns: 1fr; gap: .8rem; }
+        }
+        @media(min-width:769px) {
+            .perso-tabs-select-wrap { display: none !important; }
+        }
+
+        .modal-close-fixed {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.1rem;
+            transition: background .2s;
+            z-index: 9100;
+        }
+        .modal-close-fixed:hover { background: rgba(255,255,255,.3); }
+        @media(max-width:768px) { .modal-close-fixed { display: none !important; } }
+    </style>
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo"><img src="IMAGE/LOGO.webp" alt="Logo" class="logo-img" onerror="this.style.display='none'" /><span class="nav-brand">PORTFOLIO</span></a>
+        <button class="burger" id="burger" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html" class="nav-item" id="nav-accueil">Accueil</a>
+            <div class="dropdown">
+                <button class="dropdown-trigger" id="ddTrig" aria-expanded="false"><span id="nav-projets">Projets</span><span class="chevron">▾</span></button>
+                <ul class="dropdown-menu" id="ddMenu">
+                    <li><a href="MMI.html" class="active" id="dd-univ">Mes projets</a></li>
+                    <li><a href="alternance.html" id="dd-alt">Alternance</a></li>
+                </ul>
+            </div>
+            <a href="index.html#contact" class="nav-item" id="nav-contact">Contact</a>
+            <button class="theme-mobile-btn" id="themeToggleMobile"><span id="themeLabelMobile">NUIT</span></button>
+        </nav>
+        <div class="nav-controls"><button class="ctrl-btn" id="themeToggle"><span id="themeLabel">NUIT</span></button></div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg"><img id="heroBgImg" src="IMAGE/MMI2.webp" alt="" onerror="this.parentElement.style.background='#060918'" /></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-stars" aria-hidden="true">
+            <div class="hero-star" style="width:1.5px;height:1.5px;top:15%;left:10%;--dur:2.8s;--delay:0s"></div>
+            <div class="hero-star" style="width:2px;height:2px;top:25%;left:80%;--dur:3.5s;--delay:.5s"></div>
+            <div class="hero-star" style="width:1px;height:1px;top:60%;left:20%;--dur:2.2s;--delay:.9s"></div>
+            <div class="hero-star" style="width:1.5px;height:1.5px;top:75%;left:70%;--dur:4s;--delay:.3s"></div>
+            <div class="hero-star" style="width:2px;height:2px;top:35%;left:92%;--dur:3.1s;--delay:1.1s"></div>
+            <div class="hero-star" style="width:1px;height:1px;top:50%;left:5%;--dur:2.5s;--delay:1.5s"></div>
+            <div class="hero-star" style="width:1.5px;height:1.5px;top:10%;left:55%;--dur:3.8s;--delay:.7s"></div>
+            <div class="hero-star" style="width:1px;height:1px;top:80%;left:40%;--dur:2.9s;--delay:2s"></div>
+            <div class="hero-star" style="width:1.5px;height:1.5px;top:40%;left:30%;--dur:4.2s;--delay:.4s"></div>
+            <div class="hero-star" style="width:1px;height:1px;top:90%;left:88%;--dur:3.3s;--delay:1.8s"></div>
+            <div class="hero-star" style="width:2px;height:2px;top:20%;left:45%;--dur:2.7s;--delay:1.3s"></div>
+            <div class="hero-star" style="width:1px;height:1px;top:65%;left:60%;--dur:3.6s;--delay:.6s"></div>
+        </div>
+        <div class="hero-content">
+            <div class="projets-title-wrap">
+                <span class="projets-title-line">PR<img class="smiley-o" src="IMAGE/MMI/SMILEY.webp" alt="" onerror="this.style.display='none'" /></span>
+                <span class="projets-title-line blue" id="hero-jets">JETS</span>
+            </div>
+        </div>
+        <div class="scroll-hint" aria-hidden="true">
+            <span class="scroll-hint-text" id="h-scroll">DÉFILER</span>
+            <div class="scroll-hint-line"></div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <div class="form-section-wall" aria-hidden="true"></div>
+        <div class="form-graffiti" aria-hidden="true">
+            <span style="font-size:8rem;top:5%;left:8%;transform:rotate(-12deg)">PROJETS</span>
+            <span style="font-size:6rem;bottom:10%;right:5%;transform:rotate(8deg)">MMI</span>
+            <span style="font-size:5rem;top:40%;left:55%;transform:rotate(-6deg)">2026</span>
+            <span style="font-size:7rem;bottom:25%;left:10%;transform:rotate(5deg)">BUT</span>
+        </div>
+        <div class="form-stars" aria-hidden="true">
+            <div class="form-star" style="width:1.5px;height:1.5px;top:8%;left:12%;--dur:2.8s;--delay:0s"></div>
+            <div class="form-star" style="width:1.5px;height:1.5px;top:22%;left:75%;--dur:3.5s;--delay:.4s"></div>
+            <div class="form-star" style="width:1.5px;height:1.5px;top:62%;left:25%;--dur:2.2s;--delay:.8s"></div>
+            <div class="form-star" style="width:1.5px;height:1.5px;top:78%;left:62%;--dur:4s;--delay:.2s"></div>
+            <div class="form-star" style="width:1.5px;height:1.5px;top:38%;left:90%;--dur:3.1s;--delay:1s"></div>
+            <div class="form-star" style="width:1.5px;height:1.5px;top:52%;left:4%;--dur:2.5s;--delay:1.4s"></div>
+            <div class="form-star" style="width:1.5px;height:1.5px;top:6%;left:52%;--dur:3.8s;--delay:.6s"></div>
+            <div class="form-star" style="width:1.5px;height:1.5px;top:70%;left:85%;--dur:2.9s;--delay:1.8s"></div>
+            <div class="form-star" style="width:1.5px;height:1.5px;top:33%;left:38%;--dur:4.2s;--delay:.3s"></div>
+            <div class="form-star" style="width:1.5px;height:1.5px;top:88%;left:18%;--dur:3.3s;--delay:2.1s"></div>
+            <div class="form-star" style="width:1.5px;height:1.5px;top:15%;left:32%;--dur:2.7s;--delay:1.2s"></div>
+            <div class="form-star" style="width:1.5px;height:1.5px;top:45%;left:68%;--dur:3.6s;--delay:.9s"></div>
+            <div class="form-star" style="width:1px;height:1px;top:28%;left:55%;--dur:3.2s;--delay:1.6s"></div>
+            <div class="form-star" style="width:1.5px;height:1.5px;top:92%;left:48%;--dur:2.4s;--delay:.7s"></div>
+            <div class="form-star" style="width:1.5px;height:1.5px;top:18%;left:8%;--dur:4.1s;--delay:2.4s"></div>
+        </div>
+        <div class="form-layout">
+            <!-- ONGLETS PRINCIPAUX -->
+            <div class="main-tabs">
+                <button class="main-tab active" id="mainTabMMI">UNIVERSITAIRES</button>
+                <button class="main-tab" id="mainTabPerso">PERSONNELS</button>
+            </div>
+
+            <!-- SECTION BUT MMI -->
+            <div id="sectionMMI">
+            <div class="form-tabs" id="formTabs">
+                <button class="form-tab active" data-panel="exprimer" id="tab-exprimer">EXPRIMER</button>
+                <button class="form-tab" data-panel="concevoir" id="tab-concevoir">CONCEVOIR</button>
+                <button class="form-tab" data-panel="comprendre" id="tab-comprendre">COMPRENDRE</button>
+                <button class="form-tab" data-panel="developper" id="tab-developper">DÉVELOPPER</button>
+                <button class="form-tab" data-panel="entreprendre" id="tab-entreprendre">ENTREPRENDRE</button>
+            </div>
+            <div class="form-tabs-select-wrap" id="formTabsSelectWrap">
+                <div class="form-tabs-select-inner">
+                    <select class="form-tabs-select" id="formTabsSelect">
+                        <option value="exprimer" selected id="sel-exprimer">EXPRIMER</option>
+                        <option value="concevoir" id="sel-concevoir">CONCEVOIR</option>
+                        <option value="comprendre" id="sel-comprendre">COMPRENDRE</option>
+                        <option value="developper" id="sel-developper">DÉVELOPPER</option>
+                        <option value="entreprendre" id="sel-entreprendre">ENTREPRENDRE</option>
+                    </select>
+                    <span class="form-tabs-select-arrow">▾</span>
+                </div>
+            </div>
+            <div class="form-content">
+                
+                <div class="form-panel active" id="fpanel-exprimer">
+                    <div class="exp-panel">
+                        <div class="exp-grid" id="expGrid"></div>
+                        <div class="exp-dots" id="expDots"></div>
+                        <div class="exp-nav">
+                            <button class="exp-nav-btn" id="expPrev">‹</button>
+                            <button class="exp-nav-btn" id="expNext">›</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-panel" id="fpanel-concevoir">
+                    <div class="exp-panel">
+                        <div class="exp-grid grid-3" id="concGrid"></div>
+                    </div>
+                </div>
+                <div class="form-panel" id="fpanel-comprendre">
+                    <div class="exp-panel">
+                        <div class="exp-grid grid-3" id="compGrid"></div>
+                    </div>
+                </div>
+                <div class="form-panel" id="fpanel-developper">
+                    <div class="exp-panel">
+                        <div class="exp-grid" id="devGrid"></div>
+                    </div>
+                </div>
+                <div class="form-panel" id="fpanel-entreprendre">
+                    <div class="exp-panel">
+                        <div class="exp-grid" id="entGrid"></div>
+                        <div class="exp-dots" id="entDots"></div>
+                        <div class="exp-nav">
+                            <button class="exp-nav-btn" id="entPrev">‹</button>
+                            <button class="exp-nav-btn" id="entNext">›</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div><!-- /sectionMMI -->
+
+            <!-- SECTION PROJETS PERSONNELS -->
+            <div id="sectionPerso" class="perso-panel">
+                <!-- sous-onglets desktop -->
+                <div class="perso-tabs" id="persoTabs">
+                    <button class="perso-tab active" data-perso="tout">TOUT</button>
+                    <button class="perso-tab" data-perso="audiovisuel">AUDIOVISUEL</button>
+                    <button class="perso-tab" data-perso="design">DESIGN</button>
+                    <button class="perso-tab" data-perso="photo">PHOTO</button>
+                </div>
+                <!-- select mobile -->
+                <div class="perso-tabs-select-wrap" id="persoTabsSelectWrap">
+                    <div class="perso-tabs-select-inner">
+                        <select class="perso-tabs-select" id="persoTabsSelect">
+                            <option value="tout">TOUT</option>
+                            <option value="audiovisuel">AUDIOVISUEL</option>
+                            <option value="design">DESIGN</option>
+                            <option value="photo">PHOTO</option>
+                        </select>
+                        <span class="perso-tabs-select-arrow">▾</span>
+                    </div>
+                </div>
+                <div class="perso-grid" id="persoGrid"></div>
+            </div><!-- /sectionPerso -->
+
+        </div>
+    </section>
+
+    <div id="cardsSource" style="display:none">
+        <div class="p-card" data-cat="exprimer" data-title="Blackpink" data-title-en="Blackpink" data-title-es="Blackpink" data-img="IMAGE/MMI/blackpink.webp" data-desc="Dans le cadre d'un projet scolaire, j'ai conçu une affiche promotionnelle dédiée au nouvel album du groupe BLACKPINK." data-desc-en="As part of a school project, I designed a promotional poster for BLACKPINK's new album." data-desc-es="En el marco de un proyecto escolar, diseñé un cartel promocional para el nuevo álbum de BLACKPINK." data-tools="Photoshop" data-collabs=""><img class="p-card-img" src="IMAGE/MMI/blackpink.webp" alt="" /><p class="p-card-cat">Exprimer</p><div class="p-card-body"><p class="p-card-title">Blackpink</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="exprimer" data-title="Aixam City GTO 2018" data-title-en="Aixam City GTO 2018" data-title-es="Aixam City GTO 2018" data-img="IMAGE/MMI/AIXAM.webp" data-desc="J'ai réalisé une affiche promotionnelle pour un modèle de la marque Aixam." data-desc-en="I created a promotional poster for an Aixam model." data-desc-es="Realicé un cartel publicitario para un modelo de la marca Aixam." data-tools="Illustrator, Photoshop" data-collabs=""><img class="p-card-img" src="IMAGE/MMI/AIXAM.webp" alt="" /><p class="p-card-cat">Exprimer</p><div class="p-card-body"><p class="p-card-title">Aixam City GTO 2018</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="exprimer" data-title="Game of Thrones" data-title-en="Game of Thrones" data-title-es="Game of Thrones" data-img="IMAGE/MMI/EXPRIMER-GAME-OF.webp" data-modal-img="IMAGE/MMI/SABAN_KERIANE_WALTER_ALEXIA_UI_JEU_MOBILE.webp" data-desc="Conception d'une interface de jeu vidéo inspirée de la série Game of Thrones, réalisée en collaboration avec une camarade." data-desc-en="Design of a video game interface inspired by Game of Thrones, created with a classmate." data-desc-es="Diseño de interfaz de videojuego inspirado en Game of Thrones." data-tools="Photoshop, Canva" data-collabs="Alexia WALTER"><img class="p-card-img" src="IMAGE/MMI/EXPRIMER-GAME-OF.webp" alt="" /><p class="p-card-cat">Exprimer</p><div class="p-card-body"><p class="p-card-title">Game of Thrones</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="exprimer" data-title="RAY-BAN" data-title-en="RAY-BAN" data-title-es="RAY-BAN" data-img="IMAGE/MMI/EXPRIMER-RAYBAN.webp" data-modal-img="IMAGE/MMI/SABAN KERIANE MONTAGE LUNETTES RAYBAN-2.webp" data-desc="Conception d'un visuel publicitaire destiné à promouvoir les lunettes Ray-Ban." data-desc-en="Creation of an advertising visual to promote Ray-Ban glasses." data-desc-es="Creación de un visual publicitario para las gafas Ray-Ban." data-tools="Photoshop" data-collabs=""><img class="p-card-img" src="IMAGE/MMI/EXPRIMER-RAYBAN.webp" alt="" /><p class="p-card-cat">Exprimer</p><div class="p-card-body"><p class="p-card-title">RAY-BAN</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="exprimer" data-title="Les Traces d'une langue" data-title-en="The Traces of a Language" data-title-es="Las huellas de una lengua" data-img="IMAGE/MMI/Every strong campaign needs clear direction.webp" data-desc="Documentaire sur la langue créole, pour mettre en lumière son histoire et sa richesse culturelle." data-desc-en="Documentary on the Creole language, highlighting its history and cultural richness." data-desc-es="Documental sobre la lengua criolla, para resaltar su historia y riqueza cultural." data-tools="After Effects, DaVinci, Capcut" data-collabs="" data-video="https://youtu.be/KgNYtec4yhU"><img class="p-card-img" src="IMAGE/MMI/Every strong campaign needs clear direction.webp" alt="" /><p class="p-card-cat">Exprimer</p><div class="p-card-body"><p class="p-card-title">Les Traces d'une langue</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="exprimer" data-title="Jusqu'à l'étouffement" data-title-en="Until Suffocation" data-title-es="Hasta el ahogo" data-img="IMAGE/MMI/JUSQUÀ LÉTOUFFEMENT.webp" data-desc="Court-métrage de prévention réalisé à partir de rushs fournis en cours." data-desc-en="Prevention short film created from rushes provided during class." data-desc-es="Cortometraje de prevención realizado a partir de grabaciones del curso." data-tools="DaVinci" data-collabs="" data-video="https://youtu.be/U_b52sRDDpw"><img class="p-card-img" src="IMAGE/MMI/JUSQUÀ LÉTOUFFEMENT.webp" alt="" /><p class="p-card-cat">Exprimer</p><div class="p-card-body"><p class="p-card-title">Jusqu'à l'étouffement</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="exprimer" data-title="La Triche" data-title-en="Cheating" data-title-es="La trampa" data-img="IMAGE/MMI/TRICHE.webp" data-desc="Court-métrage d'une minute sans dialogue sur la triche en classe, réalisé avec toute la promotion." data-desc-en="One-minute silent short film about cheating in class, made with the whole class." data-desc-es="Cortometraje de un minuto sin diálogos sobre las trampas en clase." data-tools="DaVinci, Capcut" data-collabs="PROMOTION 2023-2026" data-video="https://youtu.be/ElL-wlwbjxs"><img class="p-card-img" src="IMAGE/MMI/TRICHE.webp" alt="" /><p class="p-card-cat">Exprimer</p><div class="p-card-body"><p class="p-card-title">La Triche</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="concevoir" data-title="EDEN" data-title-en="EDEN" data-title-es="EDEN" data-img="IMAGE/MMI/Concevoir - EDEN.webp" data-desc="Projet de groupe pour concevoir une marque de A à Z : une marque de vêtements streetwear dédiée à l'hiver." data-desc-en="Group project to create a brand from scratch: a winter streetwear clothing brand." data-desc-es="Proyecto grupal para crear una marca desde cero: ropa streetwear de invierno." data-tools="Photoshop, Leonardo AI" data-collabs="Walter Alexia" data-link="DOCUMENTS/SABAN_WALTER.pdf"><img class="p-card-img" src="IMAGE/MMI/Concevoir - EDEN.webp" alt="" /><p class="p-card-cat">Concevoir</p><div class="p-card-body"><p class="p-card-title">EDEN</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="concevoir" data-title="Ravine Chaude" data-title-en="Ravine Chaude" data-title-es="Ravine Chaude" data-img="IMAGE/MMI/Concevoir - Ravine Chaude.webp" data-desc="Campagne de communication collective pour la réouverture de Ravine Chaude." data-desc-en="Team communication campaign for the reopening of Ravine Chaude." data-desc-es="Campaña de comunicación grupal para la reapertura de Ravine Chaude." data-tools="Canva, Google Sheets" data-collabs="Alexia WALTER, Noémie MARENEL, Christina SARTHAL"><img class="p-card-img" src="IMAGE/MMI/Concevoir - Ravine Chaude.webp" alt="" /><p class="p-card-cat">Concevoir</p><div class="p-card-body"><p class="p-card-title">Ravine Chaude</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="concevoir" data-title="Aphrodite" data-title-en="Aphrodite" data-title-es="Aphrodite" data-img="IMAGE/MMI/Concevoir - Aphrodite.webp" data-desc="Identité visuelle complète d'une marque fictive de cosmétiques nommée Aphrodite." data-desc-en="Complete visual identity of a fictional cosmetics brand called Aphrodite." data-desc-es="Identidad visual completa de una marca ficticia de cosméticos llamada Aphrodite." data-tools="Photoshop, Illustrator, Canva" data-collabs="" data-link="DOCUMENTS/SABAN KERIANE LOGO MARQUE APHRODITE.pdf"><img class="p-card-img" src="IMAGE/MMI/Concevoir - Aphrodite.webp" alt="" /><p class="p-card-cat">Concevoir</p><div class="p-card-body"><p class="p-card-title">Aphrodite</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="comprendre" data-title="The Sixt Triple Eight" data-title-en="The Sixt Triple Eight" data-title-es="The Sixt Triple Eight" data-img="IMAGE/MMI/AFFICHE_THE SIXT TRIPLE EIGHT BY TYLER PERRY_SABAN KERIANE.webp" data-desc="Affiche promotionnelle pour le film The Sixt Triple Eight, inspiré d'une histoire vraie." data-desc-en="Promotional poster for the film The Six Triple Eight, based on a true story." data-desc-es="Cartel promocional para la película The Six Triple Eight, basada en hechos reales." data-tools="Photoshop" data-collabs=""><img class="p-card-img" src="IMAGE/MMI/AFFICHE_THE SIXT TRIPLE EIGHT BY TYLER PERRY_SABAN KERIANE.webp" alt="" /><p class="p-card-cat">Comprendre</p><div class="p-card-body"><p class="p-card-title">The Sixt Triple Eight</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="comprendre" data-title="AIR UP - GUIDE" data-title-en="AIR UP - GUIDE" data-title-es="AIR UP - GUIDE" data-img="IMAGE/MMI/COMPRENDRE - AIR UP .webp" data-desc="Guide d'utilisation pour Air Up expliquant son fonctionnement de manière claire." data-desc-en="User guide for Air Up clearly explaining how it works." data-desc-es="Guía de uso para Air Up que explica claramente su funcionamiento." data-tools="Canva" data-collabs="" data-link="DOCUMENTS/GUIDE D'UTILISATION.pdf"><img class="p-card-img" src="IMAGE/MMI/COMPRENDRE - AIR UP .webp" alt="" /><p class="p-card-cat">Comprendre</p><div class="p-card-body"><p class="p-card-title">AIR UP - GUIDE</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="comprendre" data-title="A DAY IN MY LIFE" data-title-en="A DAY IN MY LIFE" data-title-es="Un día en mi vida" data-img="IMAGE/MMI/VLOG.webp" data-desc="Vlog réalisé dans le cadre d'un examen d'expression orale, suivant une journée en tant qu'étudiante en alternance." data-desc-en="Vlog created for an oral expression exam, following a day as a work-study student." data-desc-es="Vlog realizado para un examen de expresión oral, siguiendo un día como estudiante en alternancia." data-tools="Capcut, Canva" data-collabs="" data-video="https://youtu.be/83MkM0wN_ag"><img class="p-card-img" src="IMAGE/MMI/VLOG.webp" alt="" /><p class="p-card-cat">Comprendre</p><div class="p-card-body"><p class="p-card-title">A DAY IN MY LIFE</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="developper" data-title="Portfolio 2024" data-title-en="Portfolio 2024" data-title-es="Portfolio 2024" data-img="IMAGE/MMI/Développer - Portfolio 1.webp" data-desc="Portfolio 2024 conçu et développé de A à Z dans le cadre d'un cours de développement web." data-desc-en="2024 portfolio designed and built from scratch as part of a web development course." data-desc-es="Portfolio 2024 diseñado y desarrollado desde cero en el marco de un curso de desarrollo web." data-tools="HTML, CSS, JavaScript, Github, VS Code" data-collabs="" data-link="https://sabankeriane9-ops.github.io/sitesaban/"><img class="p-card-img" src="IMAGE/MMI/Développer - Portfolio 1.webp" alt="" /><p class="p-card-cat">Développer</p><div class="p-card-body"><p class="p-card-title">Portfolio 2024</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="developper" data-title="PORTFOLIO 2025" data-title-en="PORTFOLIO 2025" data-title-es="PORTFOLIO 2025" data-img="IMAGE/MMI/DEVELOPPER - PORTFOLIO2.webp" data-desc="Portfolio de deuxième année présentant les projets réalisés en contextes professionnel, scolaire et personnel." data-desc-en="Second year portfolio showcasing projects in professional, academic and personal contexts." data-desc-es="Portfolio de segundo año que muestra proyectos en contextos profesionales, académicos y personales." data-tools="HTML, CSS, JavaScript, VS Code, Github" data-collabs="" data-link="https://kerianeflorencesaban-ux.github.io/Portfolio-Keriane-Saban/index.html"><img class="p-card-img" src="IMAGE/MMI/DEVELOPPER - PORTFOLIO2.webp" alt="" /><p class="p-card-cat">Développer</p><div class="p-card-body"><p class="p-card-title">PORTFOLIO 2025</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="developper" data-title="PORTFOLIO 2026 (1)" data-title-en="PORTFOLIO 2026 (1)" data-title-es="PORTFOLIO 2026 (1)" data-img="IMAGE/MMI/DEVELOPPER - PORTF3.webp" data-desc="Premier portfolio 2026, vitrine de mon parcours et de mes projets dans différents contextes." data-desc-en="First 2026 portfolio, showcase of my journey and projects in various contexts." data-desc-es="Primer portfolio 2026, vitrina de mi trayectoria y proyectos en diversos contextos." data-tools="HTML, CSS, JavaScript, VS Code, Github" data-collabs="" data-link="https://dashing-pothos-e5caf1.netlify.app"><img class="p-card-img" src="IMAGE/MMI/DEVELOPPER - PORTF3.webp" alt="" /><p class="p-card-cat">Développer</p><div class="p-card-body"><p class="p-card-title">PORTFOLIO 2026 (1)</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="developper" data-title="PORTFOLIO 2026 (2)" data-title-en="PORTFOLIO 2026 (2)" data-title-es="PORTFOLIO 2026 (2)" data-img="IMAGE/MMI/DEVELOPPER - PORTFOLIO4.webp" data-desc="Deuxième portfolio 2026, regroupant mon parcours et une sélection de projets." data-desc-en="Second 2026 portfolio bringing together my journey and selected projects." data-desc-es="Segundo portfolio 2026 que reúne mi trayectoria y una selección de proyectos." data-tools="HTML, CSS, JavaScript, VS Code, Github" data-collabs="" data-link="index.html"><img class="p-card-img" src="IMAGE/MMI/DEVELOPPER - PORTFOLIO4.webp" alt="" /><p class="p-card-cat">Développer</p><div class="p-card-body"><p class="p-card-title">PORTFOLIO 2026 (2)</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="entreprendre" data-title="Matinée découverte" data-title-en="Discovery morning" data-title-es="Mañana de descubrimiento" data-img="IMAGE/MMI/EN.webp" data-desc="Projet de groupe pour organiser une matinée de découverte des métiers du web." data-desc-en="Group project to organize a discovery morning about web careers." data-desc-es="Proyecto grupal para organizar una mañana de descubrimiento de los oficios del web." data-tools="Canva" data-collabs="Alexia WALTER, Guillaume PAPALIA, Noémie MARENEL, Christelle VINCENT" data-imgs="IMAGE/MMI/EN.webp|IMAGE/MMI/RD.webp"><img class="p-card-img" src="IMAGE/MMI/EN.webp" alt="" /><p class="p-card-cat">Entreprendre</p><div class="p-card-body"><p class="p-card-title">Matinée découverte</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="entreprendre" data-title="INTERFACE 2025" data-title-en="INTERFACE 2025" data-title-es="INTERFACE 2025" data-img="IMAGE/MMI/FLYER_A5.pdf.webp" data-desc="Collaboration avec ma classe pour participer à Interface, l'un des plus grands événements numériques au monde, au Québec." data-desc-en="Collaboration with my class to travel to Quebec for Interface, one of the world's largest digital events." data-desc-es="Colaboración con mi clase para participar en Interface, uno de los mayores eventos digitales del mundo, en Quebec." data-tools="Suite Adobe, Canva, Réseaux sociaux, Linktree" data-collabs="Promotion 2023-2026" data-link="https://www.instagram.com/mmiproject.fwi?igsh=MWRnYTJwMWJva2pydQ=="><img class="p-card-img" src="IMAGE/MMI/FLYER_A5.pdf.webp" alt="" /><p class="p-card-cat">Entreprendre</p><div class="p-card-body"><p class="p-card-title">INTERFACE 2025</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="entreprendre" data-title="Dossier PPP" data-title-en="PPP Dossier" data-title-es="Dossier PPP" data-img="IMAGE/MMI/ENTREPRENDRE-DOSSIER-PPP.webp" data-desc="Dossier PPP définissant mon parcours, mes objectifs et mon projet d'orientation." data-desc-en="PPP dossier defining my academic path, goals and career orientation project." data-desc-es="Dossier PPP que define mi trayectoria, objetivos y proyecto de orientación." data-tools="Canva" data-collabs="" data-link="DOCUMENTS/DOSSIER PP SABAN KÉRIANE.pdf"><img class="p-card-img" src="IMAGE/MMI/ENTREPRENDRE-DOSSIER-PPP.webp" alt="" /><p class="p-card-cat">Entreprendre</p><div class="p-card-body"><p class="p-card-title">Dossier PPP</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="entreprendre" data-title="Impression 3D" data-title-en="3D printing" data-title-es="Impresión 3D" data-img="IMAGE/MMI/ENTREPRENDRE-UX.webp" data-desc="Impression d'un objet 3D représentant des personnages de Hunter × Hunter grâce à l'intervention de BIK'LAB." data-desc-en="3D print of Hunter × Hunter characters thanks to BIK'LAB's intervention." data-desc-es="Impresión 3D de personajes de Hunter × Hunter gracias a la intervención de BIK'LAB." data-tools="Imprimante 3D, PrusaSlicer" data-collabs="BIK'LAB" data-imgs="IMAGE/MMI/ENTREPRENDRE-UX.webp|IMAGE/MMI/IMG_1876.webp"><img class="p-card-img" src="IMAGE/MMI/ENTREPRENDRE-UX.webp" alt="" /><p class="p-card-cat">Entreprendre</p><div class="p-card-body"><p class="p-card-title">Impression 3D</p><button class="p-card-btn">VOIR LE PROJET</button></div></div>
+        <div class="p-card" data-cat="entreprendre" data-title="Capri'Cheese" data-title-en="Capri'Cheese" data-title-es="Capri'Cheese" data-img="IMAGE/MMI/Journée.pdf.webp"
+            data-desc="Dans le cadre de ce projet, nous avons créé une présence digitale complète ainsi qu'un site vitrine pour Capri'Cheese, le projet de Nahuel Tournebize, lauréate du concours Agreen Startup 2023 et fondatrice de Capr'îles. L'objectif était de valoriser son activité fromagère artisanale et de lui offrir une vitrine professionnelle en ligne."
+            data-desc-en="As part of this project, we created a complete digital presence and a showcase website for Capri'Cheese, the project of Nahuel Tournebize, winner of the Agreen Startup 2023 competition and founder of Capr'îles. The goal was to highlight her artisanal cheese activity and provide a professional online showcase."
+            data-desc-es="En el marco de este proyecto, creamos una presencia digital completa y un sitio vitrina para Capri'Cheese, el proyecto de Nahuel Tournebize, ganadora del concurso Agreen Startup 2023 y fundadora de Capr'îles. El objetivo era valorizar su actividad artesanal de quesos y ofrecerle un escaparate profesional en línea."
+            data-tools="Canva, Webador" data-collabs="Alexia WALTER"
+            data-link="https://gratuit-5109606.webadorsite.com"><img class="p-card-img" src="IMAGE/MMI/Journée.pdf.webp" alt="" />
+            <p class="p-card-cat">Entreprendre</p>
+            <div class="p-card-body">
+                <p class="p-card-title">Capri'Cheese</p><button class="p-card-btn">VOIR LE PROJET</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-ov" id="pModalOv">
+        <button class="modal-close-fixed" id="pModalClose">✕</button>
+        <div class="modal-box">
+            <button class="modal-close modal-close-mobile" id="pModalCloseMobile">✕</button>
+            <div class="modal-img-w">
+                <div class="modal-img-carousel">
+                    <div class="modal-carousel-track" id="modalCarouselTrack"></div>
+                    <div class="modal-carousel-btns" id="modalCarouselBtns" style="display:none"><button class="modal-carousel-btn" id="modalPrev">‹</button><button class="modal-carousel-btn" id="modalNext">›</button></div>
+                    <div class="modal-carousel-dots" id="modalCarouselDots"></div>
+                </div>
+            </div>
+            <div class="modal-info">
+                <p class="modal-cat" id="pModalCat"></p>
+                <h2 class="modal-title" id="pModalTitle"></h2>
+                <p class="modal-desc" id="pModalDesc"></p>
+                <p class="modal-section-label" id="modal-tools-lbl">OUTILS</p>
+                <div class="modal-tags" id="pModalTools"></div>
+                <div id="pModalCollabWrap" style="display:none"><p class="modal-section-label" id="modal-collab-lbl" style="margin-top:.5rem">COLLABORATEURS</p><p class="modal-collaborators" id="pModalCollabs"></p></div>
+                <div id="pModalVideoWrap" style="display:none;margin-top:.5rem"><a id="pModalVideoBtn" href="#" target="_blank" rel="noopener" class="modal-vid-btn"><svg width="13" height="13" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M8 7l6 3-6 3V7z" fill="currentColor"/></svg><span id="modal-vid-txt">Voir la vidéo</span></a></div>
+                <div id="pModalLinkWrap" style="display:none;margin-top:.5rem"><a id="pModalLinkBtn" href="#" target="_blank" rel="noopener" class="modal-vid-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span id="modal-lnk-txt">Voir le projet</span></a></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <button class="footer-arrow" id="backTop">↑</button>
+        <a href="PERSO.html" class="footer-copy" id="footer-copy">© 2025 Saban Kériane. Tous droits réservés.</a>
+        <div class="footer-socials">
+            <a href="https://www.instagram.com/kerianecreates" target="_blank" rel="noopener" class="footer-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.linkedin.com/in/kériane-saban-8a141a2ab" target="_blank" rel="noopener" class="footer-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.facebook.com/share/1FVfyiMeCB" target="_blank" rel="noopener" class="footer-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+    </footer>
+
+    <div class="float-widget">
+        <button class="float-btn" id="floatBtn">⚙</button>
+        <div class="float-panel" id="floatPanel" hidden>
+            <div><p class="float-lbl" id="fl-lang">LANGUE</p><div class="float-lang-btns"><button class="float-lang-btn active" data-lang="fr">FR</button><button class="float-lang-btn" data-lang="en">EN</button><button class="float-lang-btn" data-lang="es">ES</button></div></div>
+            <div class="float-divider"></div>
+            <div><p class="float-lbl" id="fl-voice">LECTURE VOCALE</p><button class="float-voice-btn" id="voiceBtn"><span id="voiceIcon">🔊</span> <span id="voiceLabel">Lire la page</span></button></div>
+        </div>
+    </div>
+
+    <script>
+    /* NAVBAR */
+    window.addEventListener('scroll',function(){document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);},{passive:true});
+    var burger=document.getElementById('burger'),nl=document.getElementById('navLinks');
+    burger.addEventListener('click',function(e){e.stopPropagation();var open=burger.classList.contains('active');burger.classList.toggle('active',!open);nl.classList.toggle('open',!open);burger.setAttribute('aria-expanded',String(!open));});
+    document.addEventListener('click',function(e){if(!burger.contains(e.target)&&!nl.contains(e.target)){burger.classList.remove('active');nl.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
+    var ddt=document.getElementById('ddTrig'),ddm=document.getElementById('ddMenu');
+    ddt.addEventListener('click',function(e){e.stopPropagation();var o=ddt.getAttribute('aria-expanded')==='true';ddt.setAttribute('aria-expanded',String(!o));ddm.classList.toggle('open',!o);});
+    document.addEventListener('click',function(){ddt.setAttribute('aria-expanded','false');ddm.classList.remove('open');});
+
+    var TU={
+        fr:{'h-scroll':'DÉFILER','nav-accueil':'Accueil','nav-projets':'Projets','nav-contact':'Contact','dd-alt':'Alternance','dd-univ':'Mes projets','dd-perso':'Personnelle','btn-nuit':'NUIT','btn-jour':'JOUR','tab-formation':'FORMATION','tab-exprimer':'EXPRIMER','tab-concevoir':'CONCEVOIR','tab-comprendre':'COMPRENDRE','tab-developper':'DÉVELOPPER','tab-entreprendre':'ENTREPRENDRE','panel-desc-formation':'Mes trois années en MMI m\'ont permis d\'acquérir de solides compétences techniques dans des domaines variés comme le développement web, l\'audiovisuel, la communication et la gestion de projet. Elles m\'ont également appris à être polyvalente, autonome et à m\'adapter à différents projets.','tw-words':'Autonomie,Numérique,Création,Travail en équipe,Communication,Polyvalence,Rigueur,Curiosité','footer-copy':'© 2025 Saban Kériane. Tous droits réservés.','fl-lang':'LANGUE','fl-voice':'LECTURE VOCALE','voice-read':'Lire la page','voice-stop':'Arrêter','card-voir':'VOIR LE PROJET','modal-tools-lbl':'OUTILS','modal-collab-lbl':'COLLABORATEURS','modal-vid-txt':'Voir la vidéo','modal-lnk-txt':'Voir le projet','main-mmi':'UNIVERSITAIRES','main-perso':'PERSONNELS','perso-tout':'TOUT','perso-av':'AUDIOVISUEL','perso-design':'DESIGN','perso-photo':'PHOTO','perso-voir':'Voir le projet'},
+        en:{'h-scroll':'SCROLL','nav-accueil':'Home','nav-projets':'Projects','nav-contact':'Contact','dd-alt':'Internship','dd-univ':'My projects','dd-perso':'Personal','btn-nuit':'NIGHT','btn-jour':'DAY','tab-formation':'MY EDUCATION','tab-exprimer':'EXPRESS','tab-concevoir':'DESIGN','tab-comprendre':'UNDERSTAND','tab-developper':'DEVELOP','tab-entreprendre':'ENTREPRENEURSHIP','panel-desc-formation':'My three years in MMI allowed me to develop solid technical skills in various fields such as web development, audiovisual production, communication and project management. They also taught me to be versatile, autonomous and adaptable to different projects.','tw-words':'Autonomy,Digital,Creation,Teamwork,Communication,Versatility,Rigor,Curiosity','footer-copy':'© 2025 Saban Kériane. All rights reserved.','fl-lang':'LANGUAGE','fl-voice':'VOICE READING','voice-read':'Read page','voice-stop':'Stop','card-voir':'VIEW PROJECT','modal-tools-lbl':'TOOLS','modal-collab-lbl':'COLLABORATORS','modal-vid-txt':'Watch video','modal-lnk-txt':'View project','main-mmi':'ACADEMIC','main-perso':'PERSONAL','perso-tout':'ALL','perso-av':'AUDIOVISUAL','perso-design':'DESIGN','perso-photo':'PHOTOS','perso-voir':'View project'},
+        es:{'h-scroll':'DESPLAZAR','nav-accueil':'Inicio','nav-projets':'Proyectos','nav-contact':'Contacto','dd-alt':'Prácticas','dd-univ':'Mis proyectos','dd-perso':'Personal','btn-nuit':'NOCHE','btn-jour':'DÍA','tab-formation':'MI FORMACIÓN','tab-exprimer':'EXPRESAR','tab-concevoir':'DISEÑAR','tab-comprendre':'COMPRENDER','tab-developper':'DESARROLLAR','tab-entreprendre':'EMPRENDER','panel-desc-formation':'Mis tres años en MMI me permitieron adquirir sólidas competencias técnicas en ámbitos variados como el desarrollo web, el audiovisual, la comunicación y la gestión de proyectos. También me enseñaron a ser versátil, autónoma y a adaptarme a diferentes proyectos.','tw-words':'Autonomía,Digital,Creación,Trabajo en equipo,Comunicación,Polivalencia,Rigor,Curiosidad','footer-copy':'© 2025 Saban Kériane. Todos los derechos reservados.','fl-lang':'IDIOMA','fl-voice':'LECTURA DE VOZ','voice-read':'Leer página','voice-stop':'Detener','card-voir':'VER PROYECTO','modal-tools-lbl':'HERRAMIENTAS','modal-collab-lbl':'COLABORADORES','modal-vid-txt':'Ver vídeo','modal-lnk-txt':'Ver proyecto','main-mmi':'UNIVERSITARIO','main-perso':'PERSONALES','perso-tout':'TODO','perso-av':'AUDIOVISUAL','perso-design':'DISEÑO','perso-photo':'FOTOS','perso-voir':'Ver proyecto'}
+    };
+    var catMap={fr:{exprimer:'Exprimer',concevoir:'Concevoir',comprendre:'Comprendre',developper:'Développer',entreprendre:'Entreprendre'},en:{exprimer:'Express',concevoir:'Design',comprendre:'Understand',developper:'Develop',entreprendre:'Entrepreneurship'},es:{exprimer:'Expresar',concevoir:'Diseñar',comprendre:'Comprender',developper:'Desarrollar',entreprendre:'Emprender'}};
+    var root=document.documentElement,curLang=localStorage.getItem('lang')||'fr',ttsOn=false;
+    var IMG_NUIT='IMAGE/MMI2.WEBP',IMG_JOUR='IMAGE/BMSD.WEBP';
+
+    function applyTheme(t){root.setAttribute('data-theme',t);localStorage.setItem('theme',t);var isDark=t==='dark';var tr=TU[curLang];document.getElementById('themeLabel').textContent=isDark?tr['btn-nuit']:tr['btn-jour'];var tml=document.getElementById('themeLabelMobile');if(tml)tml.textContent=isDark?tr['btn-nuit']:tr['btn-jour'];var bg=document.getElementById('heroBgImg');if(bg)bg.src=isDark?IMG_NUIT:IMG_JOUR;}
+    document.getElementById('themeToggle').addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+    var tmb=document.getElementById('themeToggleMobile');if(tmb)tmb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+
+    function applyTU(lang){
+        curLang=lang;localStorage.setItem('lang',lang);var t=TU[lang];
+        ['h-scroll','nav-accueil','nav-contact','dd-alt','dd-univ','dd-perso','footer-copy','fl-lang','fl-voice','modal-tools-lbl','modal-collab-lbl','modal-vid-txt','modal-lnk-txt'].forEach(function(id){var el=document.getElementById(id);if(el&&t[id])el.textContent=t[id];});
+        var np=document.getElementById('nav-projets');if(np)np.textContent=t['nav-projets'];
+        var isDark=root.getAttribute('data-theme')==='dark';
+        document.getElementById('themeLabel').textContent=isDark?t['btn-nuit']:t['btn-jour'];
+        var tml=document.getElementById('themeLabelMobile');if(tml)tml.textContent=isDark?t['btn-nuit']:t['btn-jour'];
+        if(!ttsOn){var vl=document.getElementById('voiceLabel');if(vl)vl.textContent=t['voice-read'];}
+        document.querySelectorAll('.float-lang-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===lang);});
+        var jets=document.getElementById('hero-jets');if(jets)jets.textContent=lang==='en'?'JECTS':lang==='es'?'YECTOS':'JETS';
+        var hs=document.getElementById('h-scroll');if(hs)hs.textContent=t['h-scroll'];
+        /* Onglets */
+        var tabLabels={formation:'tab-formation',exprimer:'tab-exprimer',concevoir:'tab-concevoir',comprendre:'tab-comprendre',developper:'tab-developper',entreprendre:'tab-entreprendre'};
+        document.querySelectorAll('.form-tab').forEach(function(btn){var k=tabLabels[btn.getAttribute('data-panel')];if(k&&t[k])btn.textContent=t[k];});
+        var selOpts={formation:'sel-formation',exprimer:'sel-exprimer',concevoir:'sel-concevoir',comprendre:'sel-comprendre',developper:'sel-developper',entreprendre:'sel-entreprendre'};
+        for(var sk in selOpts){var sEl=document.getElementById(selOpts[sk]);if(sEl&&t[tabLabels[sk]])sEl.textContent=t[tabLabels[sk]];}
+        /* Titres panneaux */
+        var panTitles={exp:'tab-exprimer',conc:'tab-concevoir',comp:'tab-comprendre',dev:'tab-developper',ent:'tab-entreprendre'};
+        for(var pk in panTitles){var el2=document.getElementById(pk+'-title-txt');if(el2&&t[panTitles[pk]])el2.textContent=t[panTitles[pk]];}
+        /* Titre MA FORMATION */
+        var formTitleMap={fr:'<span>MA</span> FORMA<span>TION</span>',en:'<span>MY</span> EDUCA<span>TION</span>',es:'<span>MI</span> FORMA<span>CIÓN</span>'};
+        var formTitleEl=document.querySelector('#fpanel-formation .form-panel-title');
+        if(formTitleEl&&formTitleMap[lang])formTitleEl.innerHTML=formTitleMap[lang];
+        var pDesc=document.querySelector('#fpanel-formation .form-panel-desc');if(pDesc&&t['panel-desc-formation'])pDesc.textContent=t['panel-desc-formation'];
+        if(t['tw-words'])window._twWords=t['tw-words'].split(',');
+        
+        /* Onglets principaux */
+        var mmiBtn=document.getElementById('mainTabMMI');if(mmiBtn&&t['main-mmi'])mmiBtn.textContent=t['main-mmi'];
+        var persoBtn=document.getElementById('mainTabPerso');if(persoBtn&&t['main-perso'])persoBtn.textContent=t['main-perso'];
+        /* Sous-onglets perso */
+        var persoTabMap={'tout':'perso-tout','audiovisuel':'perso-av','design':'perso-design','photo':'perso-photo'};
+        document.querySelectorAll('.perso-tab').forEach(function(btn){var k=persoTabMap[btn.getAttribute('data-perso')];if(k&&t[k])btn.textContent=t[k];});
+        var pSelEl=document.getElementById('persoTabsSelect');
+        if(pSelEl){Array.from(pSelEl.options).forEach(function(opt){var k=persoTabMap[opt.value];if(k&&t[k])opt.textContent=t[k];});}
+        /* Textes modales perso audiovisuel */
+        var lnkTxt=document.getElementById('modal-lnk-txt');if(lnkTxt&&t['modal-lnk-txt'])lnkTxt.textContent=t['modal-lnk-txt'];
+        /* Cartes */
+        document.querySelectorAll('.p-card').forEach(function(card){
+            var tk=lang==='en'?'data-title-en':lang==='es'?'data-title-es':'data-title';
+            var te=card.querySelector('.p-card-title');if(te)te.textContent=card.getAttribute(tk)||card.getAttribute('data-title')||'';
+            var ce=card.querySelector('.p-card-cat');var cat=card.getAttribute('data-cat');if(ce&&catMap[lang]&&catMap[lang][cat])ce.textContent=catMap[lang][cat];
+            var be=card.querySelector('.p-card-btn');if(be)be.textContent=t['card-voir'];
+        });
+    }
+    document.querySelectorAll('.float-lang-btn').forEach(function(b){b.addEventListener('click',function(){applyTU(b.getAttribute('data-lang'));});});
+
+    /* FLOAT */
+    var floatBtn=document.getElementById('floatBtn'),floatPanel=document.getElementById('floatPanel');
+    floatBtn.addEventListener('click',function(e){e.stopPropagation();floatPanel.hidden=!floatPanel.hidden;});
+    floatPanel.addEventListener('click',function(e){e.stopPropagation();});
+    document.addEventListener('click',function(){floatPanel.hidden=true;});
+
+    /* VOCAL */
+    document.getElementById('voiceBtn').addEventListener('click',function(){
+        if(!('speechSynthesis' in window))return;var t=TU[curLang];
+        if(ttsOn){window.speechSynthesis.cancel();ttsOn=false;document.getElementById('voiceIcon').textContent='🔊';document.getElementById('voiceLabel').textContent=t['voice-read'];return;}
+        var u=new SpeechSynthesisUtterance(document.body.innerText.trim());u.lang=curLang==='en'?'en-US':curLang==='es'?'es-ES':'fr-FR';u.rate=0.92;
+        u.onend=function(){ttsOn=false;document.getElementById('voiceIcon').textContent='🔊';document.getElementById('voiceLabel').textContent=TU[curLang]['voice-read'];};
+        window.speechSynthesis.speak(u);ttsOn=true;document.getElementById('voiceIcon').textContent='⏹';document.getElementById('voiceLabel').textContent=t['voice-stop'];
+    });
+
+    /* ONGLETS */
+    function switchPanel(name){
+        document.querySelectorAll('.form-tab').forEach(function(t){t.classList.remove('active');});
+        document.querySelectorAll('.form-panel').forEach(function(p){p.classList.remove('active');});
+        var tab=document.querySelector('.form-tab[data-panel="'+name+'"]');if(tab)tab.classList.add('active');
+        var panel=document.getElementById('fpanel-'+name);if(panel)panel.classList.add('active');
+        var sel=document.getElementById('formTabsSelect');if(sel)sel.value=name;
+        if(name==='entreprendre'&&window._renderEnt){setTimeout(window._renderEnt,30);}
+    }
+    document.querySelectorAll('.form-tab').forEach(function(tab){tab.addEventListener('click',function(){switchPanel(tab.getAttribute('data-panel'));});});
+    var formSel=document.getElementById('formTabsSelect');if(formSel)formSel.addEventListener('change',function(){switchPanel(this.value);});
+
+    /* TYPEWRITER */
+    (function(){
+        var words=['Autonomie','Numérique','Création',"Travail d'équipe",'Communication','Polyvalence','Rigueur','Curiosité'];
+        var el=document.getElementById('formTypewriter');if(!el)return;var wi=0;window._twWords=words;
+        function show(){el.classList.remove('fade-in','fade-out');var w=window._twWords||words;el.textContent=w[wi%w.length];void el.offsetWidth;el.classList.add('fade-in');setTimeout(function(){el.classList.remove('fade-in');el.classList.add('fade-out');setTimeout(function(){el.classList.remove('fade-out');wi=(wi+1)%(window._twWords||words).length;show();},350);},2000);}
+        show();
+    })();
+
+    /* MODALE */
+    var _ci=0;
+    function _buildCarousel(imgs){
+        var track=document.getElementById('modalCarouselTrack'),dots=document.getElementById('modalCarouselDots'),btns=document.getElementById('modalCarouselBtns');
+        track.innerHTML='';dots.innerHTML='';_ci=0;
+        imgs.forEach(function(src,i){var slide=document.createElement('div');slide.className='modal-carousel-slide';var img=document.createElement('img');img.src=src;img.alt='';slide.appendChild(img);track.appendChild(slide);var dot=document.createElement('button');dot.className='modal-carousel-dot'+(i===0?' active':'');(function(idx){dot.addEventListener('click',function(){_goSlide(idx);});})(i);dots.appendChild(dot);});
+        btns.style.display=imgs.length>1?'flex':'none';dots.style.display=imgs.length>1?'flex':'none';track.style.transform='translateX(0)';
+    }
+    function _goSlide(i){var slides=document.querySelectorAll('#modalCarouselTrack .modal-carousel-slide');if(!slides.length)return;_ci=((i%slides.length)+slides.length)%slides.length;document.getElementById('modalCarouselTrack').style.transform='translateX(-'+(_ci*100)+'%)';document.querySelectorAll('#modalCarouselDots .modal-carousel-dot').forEach(function(d,di){d.classList.toggle('active',di===_ci);});}
+    document.getElementById('modalPrev').addEventListener('click',function(){_goSlide(_ci-1);});
+    document.getElementById('modalNext').addEventListener('click',function(){_goSlide(_ci+1);});
+    function openModal(card){
+        var imgsRaw=card.getAttribute('data-imgs')||card.getAttribute('data-modal-img')||card.getAttribute('data-img')||'';
+        var imgs=imgsRaw.split('|').map(function(s){return s.trim();}).filter(Boolean);_buildCarousel(imgs);
+        var cat=card.getAttribute('data-cat')||'';document.getElementById('pModalCat').textContent=(catMap[curLang]&&catMap[curLang][cat])||cat;
+        var tk=curLang==='en'?'data-title-en':curLang==='es'?'data-title-es':'data-title';document.getElementById('pModalTitle').textContent=card.getAttribute(tk)||card.getAttribute('data-title')||'';
+        var dk=curLang==='en'?'data-desc-en':curLang==='es'?'data-desc-es':'data-desc';document.getElementById('pModalDesc').textContent=card.getAttribute(dk)||card.getAttribute('data-desc')||'';
+        var tools=document.getElementById('pModalTools');tools.innerHTML='';(card.getAttribute('data-tools')||'').split(',').forEach(function(t){if(t.trim()){var s=document.createElement('span');s.className='modal-tag';s.textContent=t.trim();tools.appendChild(s);}});
+        var col=card.getAttribute('data-collabs')||'';document.getElementById('pModalCollabWrap').style.display=col.trim()?'block':'none';document.getElementById('pModalCollabs').textContent=col;
+        var vid=card.getAttribute('data-video')||'';document.getElementById('pModalVideoWrap').style.display=vid?'block':'none';if(vid)document.getElementById('pModalVideoBtn').href=vid;
+        var lnk=card.getAttribute('data-link')||'';document.getElementById('pModalLinkWrap').style.display=lnk?'block':'none';if(lnk)document.getElementById('pModalLinkBtn').href=lnk;
+        var t=TU[curLang];['modal-tools-lbl','modal-collab-lbl','modal-vid-txt','modal-lnk-txt'].forEach(function(id){var el=document.getElementById(id);if(el&&t[id])el.textContent=t[id];});
+        var modal=document.getElementById('pModalOv');modal.classList.add('open');requestAnimationFrame(function(){modal.classList.add('vis');});document.body.style.overflow='hidden';
+    }
+    function closeModal(){var m=document.getElementById('pModalOv');m.classList.remove('vis');setTimeout(function(){m.classList.remove('open');},300);document.body.style.overflow='';var ii=document.querySelector('.modal-info');if(ii)ii.style.display='';var iw=document.querySelector('.modal-img-w');if(iw)iw.style.width=window.innerWidth<=768?'100%':'55%';}
+    document.getElementById('pModalClose').addEventListener('click',closeModal);
+        var cmob=document.getElementById('pModalCloseMobile');if(cmob)cmob.addEventListener('click',closeModal);
+    document.getElementById('pModalOv').addEventListener('click',function(e){if(e.target===this)closeModal();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+    /* GRILLES */
+    (function(){
+        var src=document.getElementById('cardsSource');
+        var allCards=Array.from(src.querySelectorAll('.p-card'));
+
+        /* Fonction générique carrousel */
+        function makeCarousel(cat,gridId,dotsId,prevId,nextId){
+            var cards=allCards.filter(function(c){return c.getAttribute('data-cat')===cat;});
+            var page=0;
+            var grid=document.getElementById(gridId);
+            var dotsEl=dotsId?document.getElementById(dotsId):null;
+            var btnPrev=prevId?document.getElementById(prevId):null;
+            var btnNext=nextId?document.getElementById(nextId):null;
+            if(!grid)return null;
+
+            function getPer(){return window.innerWidth<=768?1:4;}
+
+            function buildDots(){
+                if(!dotsEl)return;
+                var PER=getPer(),total=Math.ceil(cards.length/PER);
+                dotsEl.innerHTML='';
+                for(var d=0;d<total;d++){
+                    var dot=document.createElement('button');
+                    dot.className='exp-dot'+(d===page?' active':'');
+                    (function(dp){dot.addEventListener('click',function(){page=dp;render();});})(d);
+                    dotsEl.appendChild(dot);
+                }
+            }
+
+            function render(){
+                if(!grid)return;
+                var PER=getPer(),maxPage=Math.ceil(cards.length/PER)-1;
+                if(page>maxPage)page=maxPage<0?0:maxPage;
+                grid.innerHTML='';
+                if(btnPrev)btnPrev.disabled=page===0;
+                if(btnNext)btnNext.disabled=page>=maxPage;
+                var start=page*PER;
+                for(var i=start;i<Math.min(start+PER,cards.length);i++){
+                    (function(card){
+                        var clone=card.cloneNode(true);
+                        clone.querySelector('.p-card-btn').addEventListener('click',function(e){e.stopPropagation();openModal(clone);});
+                        grid.appendChild(clone);
+                    })(cards[i]);
+                }
+                if(buildDots)buildDots();
+            }
+
+            if(btnPrev)btnPrev.addEventListener('click',function(){if(page>0){page--;render();}});
+            if(btnNext)btnNext.addEventListener('click',function(){if(page<Math.ceil(cards.length/getPer())-1){page++;render();}});
+            window.addEventListener('resize',function(){page=0;render();});
+            render();
+            return function(){page=0;render();};
+        }
+
+        /* Grilles simples (pas de pagination) */
+        function makeGrid(cat,gridId){
+            var cards=allCards.filter(function(c){return c.getAttribute('data-cat')===cat;});
+            var grid=document.getElementById(gridId);if(!grid)return;
+            function render(){
+                grid.innerHTML='';
+                cards.forEach(function(card){
+                    var clone=card.cloneNode(true);
+                    clone.querySelector('.p-card-btn').addEventListener('click',function(e){e.stopPropagation();openModal(clone);});
+                    grid.appendChild(clone);
+                });
+            }
+            render();
+        }
+
+        /* EXPRIMER — carrousel avec dots */
+        var resetExprimer = makeCarousel('exprimer','expGrid','expDots','expPrev','expNext');
+        var tabExp=document.querySelector('[data-panel="exprimer"]');
+        if(tabExp&&resetExprimer)tabExp.addEventListener('click',function(){setTimeout(resetExprimer,30);});
+
+        /* CONCEVOIR / COMPRENDRE / DÉVELOPPER — grilles simples */
+        makeGrid('concevoir','concGrid');
+        makeGrid('comprendre','compGrid');
+        makeGrid('developper','devGrid');
+
+        /* ENTREPRENDRE — carrousel avec dots */
+        var resetEnt = makeCarousel('entreprendre','entGrid','entDots','entPrev','entNext');
+        window._renderEnt = resetEnt;
+        var tabEnt=document.querySelector('[data-panel="entreprendre"]');
+        if(tabEnt&&resetEnt)tabEnt.addEventListener('click',function(){setTimeout(resetEnt,30);});
+
+    })();
+
+
+    /* ══════════════════════════════════
+       ONGLETS PRINCIPAUX BUT MMI / PERSO
+    ══════════════════════════════════ */
+    (function(){
+        var mmi   = document.getElementById('sectionMMI');
+        var perso = document.getElementById('sectionPerso');
+        var btnMMI   = document.getElementById('mainTabMMI');
+        var btnPerso = document.getElementById('mainTabPerso');
+        var formTabs = document.getElementById('formTabs');
+        var formSel  = document.getElementById('formTabsSelectWrap');
+
+        function showMMI(){
+            mmi.style.display='';
+            perso.classList.remove('active');
+            btnMMI.classList.add('active');
+            btnPerso.classList.remove('active');
+            var isMob=window.innerWidth<=768;
+            if(formTabs) formTabs.style.setProperty('display',isMob?'none':'','important');
+            if(formSel)  formSel.style.setProperty('display',isMob?'block':'none','important');
+        }
+        function showPerso(){
+            mmi.style.display='none';
+            perso.classList.add('active');
+            btnMMI.classList.remove('active');
+            btnPerso.classList.add('active');
+            renderPerso('tout');
+        }
+        btnMMI.addEventListener('click',showMMI);
+        btnPerso.addEventListener('click',showPerso);
+
+        /* Sous-onglets perso */
+        var persoTabs=Array.from(document.querySelectorAll('.perso-tab'));
+        persoTabs.forEach(function(tab){
+            tab.addEventListener('click',function(){
+                persoTabs.forEach(function(t){t.classList.remove('active');});
+                tab.classList.add('active');
+                var sel=document.getElementById('persoTabsSelect');
+                if(sel) sel.value=tab.getAttribute('data-perso');
+                renderPerso(tab.getAttribute('data-perso'));
+            });
+        });
+        var pSel=document.getElementById('persoTabsSelect');
+        if(pSel) pSel.addEventListener('change',function(){
+            persoTabs.forEach(function(t){t.classList.remove('active');});
+            var match=document.querySelector('.perso-tab[data-perso="'+this.value+'"]');
+            if(match) match.classList.add('active');
+            renderPerso(this.value);
+        });
+        /* Responsive perso-tabs vs select */
+        (function syncPersoNav(){
+            var isMob=window.innerWidth<=768;
+            var pt=document.getElementById('persoTabs');
+            var pw=document.getElementById('persoTabsSelectWrap');
+            if(pt) pt.style.setProperty('display',isMob?'none':'','important');
+            if(pw) pw.style.setProperty('display',isMob?'block':'none','important');
+        })();
+        window.addEventListener('resize',function(){
+            var isMob=window.innerWidth<=768;
+            var pt=document.getElementById('persoTabs');
+            var pw=document.getElementById('persoTabsSelectWrap');
+            if(pt) pt.style.setProperty('display',isMob?'none':'','important');
+            if(pw) pw.style.setProperty('display',isMob?'block':'none','important');
+        });
+
+        /* Données cartes perso — remplace les src par tes vraies images */
+        var persoCards = [
+                { cat: 'audiovisuel', img: 'IMAGE/PERSO/IMG_4083.webp', title: 'BLACK BIRD TROPHY', desc: 'Création d’un court montage pour une compétition de tir pour Guadeloupe 1ère.', link: 'https://youtu.be/ScIXgVoog-4' },
+                { cat: 'audiovisuel', img: 'IMAGE/PERSO/IMG_3244.webp', title: 'Vidéo de présentation', desc: 'Vidéo de présentation réalisée pour ma candidature en master.', link: 'https://youtu.be/WAd_8BGgCcY' },
+                { cat: 'design', img: 'IMAGE/PERSO/POST 1.webp' },
+                { cat: 'design', img: 'IMAGE/PERSO/DELICIOUS MILSHAKE.webp' },
+                { cat: 'design', img: 'IMAGE/PERSO/CHOOSE NIKE.webp' },
+                { cat: 'design', img: 'IMAGE/PERSO/5.webp' },
+                { cat: 'design', img: 'IMAGE/PERSO/perfume.webp' },
+                { cat: 'design', img: 'IMAGE/PERSO/NIKEE.webp' },
+                { cat: 'photo', img: 'IMAGE/PERSO/IMG_2073.webp' },
+                { cat: 'photo', img: 'IMAGE/PERSO/IMG_8752 (1).webp' },
+                { cat: 'photo', img: 'IMAGE/PERSO/IMG_4060.webp' },
+                { cat: 'photo', img: 'IMAGE/PERSO/IMG_3931.webp' },
+            ];
+
+        function renderPerso(cat){
+            var grid=document.getElementById('persoGrid');
+            grid.innerHTML='';
+            var list=cat==='tout'?persoCards:persoCards.filter(function(d){return d.cat===cat;});
+            list.forEach(function(data){
+                var card=document.createElement('div');
+                card.className='pp-card';
+                var img=document.createElement('img');
+                img.src=data.img; img.alt='';
+                img.onerror=function(){this.parentElement.style.background='#1a2438';this.style.display='none';};
+                card.appendChild(img);
+                card.addEventListener('click',function(){openPersoModal(data);});
+                grid.appendChild(card);
+            });
+        }
+
+        function openPersoModal(data){
+            var modal=document.getElementById('pModalOv');
+            var track=document.getElementById('modalCarouselTrack');
+            var dots=document.getElementById('modalCarouselDots');
+            var btns=document.getElementById('modalCarouselBtns');
+            track.innerHTML=''; dots.innerHTML='';
+            btns.style.display='none'; dots.style.display='none';
+            var slide=document.createElement('div');
+            slide.className='modal-carousel-slide';
+            var img=document.createElement('img');
+            img.src=data.img; img.alt='';
+            slide.appendChild(img); track.appendChild(slide);
+            track.style.transform='translateX(0)';
+            /* Photo : juste image, rien d'autre */
+            var isPhoto = data.cat === 'photo' || data.cat === 'design';
+            var catEl=document.getElementById('pModalCat');
+            var titleEl=document.getElementById('pModalTitle');
+            var descEl=document.getElementById('pModalDesc');
+            catEl.textContent='';
+            titleEl.textContent=isPhoto?'':(data.title||'');
+            descEl.textContent=isPhoto?'':(data.desc||'');
+            var toolsEl=document.getElementById('pModalTools');
+            toolsEl.innerHTML='';
+            document.getElementById('pModalCollabWrap').style.display='none';
+            document.getElementById('pModalVideoWrap').style.display='none';
+            /* Bouton lien pour audiovisuel */
+            var lnkWrap=document.getElementById('pModalLinkWrap');
+            if(data.link){
+                lnkWrap.style.display='block';
+                document.getElementById('pModalLinkBtn').href=data.link;
+                document.getElementById('modal-lnk-txt').textContent='Voir le projet';
+            } else {
+                lnkWrap.style.display='none';
+            }
+            document.getElementById('modal-tools-lbl').style.display='none';
+            /* Photo : masquer la colonne info sauf croix mobile */
+            var infoEl=document.querySelector('.modal-info');
+            var isMob=window.innerWidth<=768;
+            if(isPhoto){
+                infoEl.style.display='none';
+                document.querySelector('.modal-img-w').style.width='100%';
+            } else {
+                infoEl.style.display='';
+                /* Sur mobile, l'image prend toute la largeur même pour audiovisuel */
+                document.querySelector('.modal-img-w').style.width=isMob?'100%':'55%';
+            }
+            modal.classList.add('open');
+            requestAnimationFrame(function(){modal.classList.add('vis');});
+            document.body.style.overflow='hidden';
+        }
+    })();
+
+    /* RETOUR HAUT */
+    document.getElementById('backTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+    /* INIT */
+    applyTheme(localStorage.getItem('theme')||'dark');
+    applyTU(curLang);
+    (function(){
+        var isMob=window.innerWidth<=768;
+        var tabs=document.getElementById('formTabs'),sel=document.getElementById('formTabsSelectWrap');
+        if(tabs)tabs.style.setProperty('display',isMob?'none':'','important');
+        if(sel)sel.style.setProperty('display',isMob?'block':'none','important');
+    })();
+    window.addEventListener('resize',function(){
+        var isMob=window.innerWidth<=768;
+        var tabs=document.getElementById('formTabs'),sel=document.getElementById('formTabsSelectWrap');
+        if(tabs)tabs.style.setProperty('display',isMob?'none':'','important');
+        if(sel)sel.style.setProperty('display',isMob?'block':'none','important');
+    });
+    /* Auto-switch sur onglet PERSONNELS si URL contient #perso */
+    (function(){
+        if(window.location.hash === '#perso'){
+            var btn = document.getElementById('mainTabPerso');
+            if(btn) btn.click();
+            /* Scroller vers la section */
+            setTimeout(function(){
+                var s = document.querySelector('.form-section');
+                if(s) s.scrollIntoView({behavior:'smooth'});
+            }, 300);
+        }
+    })();
+
+    </script>
+</body>
+</html>

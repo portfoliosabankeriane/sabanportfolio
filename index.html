@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio – Saban Kériane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="Accueil.css" />
+  <link rel="stylesheet" href="Responsive.css" />
+</head>
+<body>
+
+  <div id="introOverlay" class="intro-overlay">
+    <div class="intro-center">
+      <div class="intro-logo-wrap">
+        <div class="intro-spray-ring r1"></div>
+        <div class="intro-spray-ring r2"></div>
+        <div class="intro-spray-ring r3"></div>
+        <img src="IMAGE/LOGO.webp" alt="Logo" class="intro-logo" />
+      </div>
+      <h1 class="intro-title">PORTFOLIO</h1>
+      <p class="intro-subtitle">MMI 2026</p>
+    </div>
+    <button class="intro-skip" id="introSkip" aria-label="Passer l'intro">✕ PASSER</button>
+  </div>
+
+  <header class="navbar" id="navbar" role="banner">
+    <a href="#accueil" class="nav-logo" aria-label="Retour à l'accueil">
+      <img src="IMAGE/LOGO.webp" alt="Logo" class="logo-img" />
+      <span class="nav-brand">PORTFOLIO</span>
+    </a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav-links" class="nav-links" role="navigation" aria-label="Navigation principale">
+      <a href="#accueil" class="nav-item">Accueil</a>
+      <div class="nav-item dropdown">
+        <button class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Projets <span class="chevron" aria-hidden="true">▾</span>
+        </button>
+        <ul class="dropdown-menu" role="menu">
+          <li><a href="MMI.html" role="menuitem">Mes projets</a></li>
+          <li><a href="Alternance.html" role="menuitem">Alternance</a></li>
+        </ul>
+      </div>
+      <a href="#contact" class="nav-item">Contact</a>
+      <button class="ctrl-btn theme-mobile" id="themeToggleMobile" aria-label="Changer de thème">
+        <span id="themeLabelMobile">NUIT</span>
+      </button>
+    </nav>
+    <div class="nav-controls">
+      <button class="ctrl-btn" id="themeToggle" aria-label="Changer de thème">
+        <span id="themeLabel">NUIT</span>
+      </button>
+    </div>
+  </header>
+
+  <section id="accueil" class="hero" aria-label="Accueil">
+    <div class="hero-bg" id="heroBg" style="background-image:url('IMAGE/ACCUEIL.webp')" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="bienvenue-wrap animate-in" data-delay="0">
+        <svg class="svg-bien" viewBox="0 -10 700 145" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><path id="arcBien" d="M 10,140 Q 350,30 690,140" /></defs>
+          <text font-family="CustomFont, IBM Plex Mono, monospace" font-size="148" fill="#2b6fff" text-anchor="middle">
+            <textPath href="#arcBien" startOffset="50%">BIEN</textPath>
+          </text>
+        </svg>
+        <svg class="svg-venue" viewBox="0 -10 900 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><path id="arcVenue" d="M 10,170 Q 450,50 890,170" /></defs>
+          <text font-family="CustomFont, IBM Plex Mono, monospace" font-size="175" fill="#ffffff" text-anchor="middle">
+            <textPath href="#arcVenue" startOffset="50%">VENUE</textPath>
+          </text>
+        </svg>
+      </div>
+      <div class="hero-lines animate-in" data-delay="500" aria-hidden="true">
+        <img src="IMAGE/SER.webp" alt="" />
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <span class="scroll-hint-text">DÉFILER</span>
+      <div class="scroll-hint-line"></div>
+    </div>
+  </section>
+
+  <section id="apropos" class="about" aria-labelledby="about-title">
+    <div class="about-inner">
+      <div class="about-left">
+        <div class="about-photo-wrap">
+          <img src="IMAGE/ChatGPT Image 10 mars 2026 à 16_11_27.png" alt="Photo de Saban Kériane" class="about-photo" />
+        </div>
+        <p class="about-name">SABAN KÉRIANE</p>
+        <p class="about-typewriter">
+          <span id="typewriter"></span><span class="typewriter-cursor">|</span>
+        </p>
+      </div>
+      <div class="about-right">
+        <h2 id="about-title" class="about-title">À PROPOS</h2>
+        <img src="IMAGE/TRAIT.webp" alt="" class="about-title-line" />
+        <p class="about-text">
+          Étudiante à l'université des Antilles, je prépare un Bachelor Universitaire
+          de Technologie en Métiers du Multimédia et de l'Internet à l'IUT de
+          Saint-Claude. J'ai l'ambition de devenir Chef de Projet, alors si vous
+          souhaitez découvrir ma personnalité et mes réalisations, entrez dans mon univers.
+        </p>
+        <button class="about-cert-btn" id="openParcours" aria-haspopup="dialog">
+          <span class="cert-star">✦</span>
+          CERTIFICATIONS &amp; PARCOURS
+        </button>
+        <button class="about-cv-btn" id="openCV" aria-haspopup="dialog">MON CV</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="modalCV" role="dialog" aria-modal="true" aria-label="Curriculum Vitae" hidden>
+    <div class="modal-box modal-box--cv">
+      <div class="cv-modal-header">
+        <h3 class="modal-title cv-modal-title">Curriculum Vitæ</h3>
+        <div class="cv-modal-actions">
+          <a href="DOCUMENTS/CV SABANC.pdf" download class="modal-download-btn">⬇ Télécharger</a>
+          <button class="modal-close" id="closeCV" aria-label="Fermer">✕</button>
+        </div>
+      </div>
+      <div class="cv-preview">
+        <object data="DOCUMENTS/CV SABANC.pdf" type="application/pdf" class="cv-iframe">
+          <p style="color:#fff;padding:1rem">Ton navigateur ne peut pas afficher le PDF.
+            <a href="DOCUMENTS/CV SABANC.pdf" style="color:#2b6fff">Télécharge-le ici</a>.
+          </p>
+        </object>
+      </div>
+    </div>
+  </div>
+
+  <section id="competences" class="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="skills-title">OUTILS</h2>
+    <img src="IMAGE/TRAIT.webp" alt="" class="skills-title-line" />
+    <div class="skills-cards-row">
+      <div class="skills-big-card">
+        <h3 class="skills-big-card-title">Intelligence Artificielle</h3>
+        <div class="skills-badges">
+          <span class="skill-badge">ChatGPT</span>
+          <span class="skill-badge">Claude AI</span>
+          <span class="skill-badge">Leonardo AI</span>
+        </div>
+      </div>
+      <div class="skills-big-card">
+        <h3 class="skills-big-card-title">Montage Vidéo</h3>
+        <div class="skills-badges">
+          <span class="skill-badge">DaVinci Resolve</span>
+          <span class="skill-badge">CapCut</span>
+          <span class="skill-badge">After Effects</span>
+        </div>
+      </div>
+      <div class="skills-big-card">
+        <h3 class="skills-big-card-title">Conception Graphique</h3>
+        <div class="skills-badges">
+          <span class="skill-badge">Photoshop</span>
+          <span class="skill-badge">Illustrator</span>
+          <span class="skill-badge">Canva</span>
+          <span class="skill-badge">InDesign</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets" class="projets" aria-labelledby="projets-title">
+    <div class="projets-citation">
+      <div class="citation-guillemet">❝</div>
+      <p class="citation-text">La confiance en soi est le premier secret du succès.</p>
+      <div class="citation-line"></div>
+      <p class="citation-author">Ralph Waldo Emerson</p>
+    </div>
+    <div class="projets-layout">
+      <div class="projets-left">
+        <h2 id="projets-title" class="projets-big-title">
+          <span class="proj-line1">PROJ</span>
+          <span class="proj-line2">ETS.</span>
+        </h2>
+      </div>
+      <div class="projets-right">
+        <div class="active-card" id="activeCard">
+          <div class="acard" data-index="0">
+            <div class="acard-bg" style="background-image:url('IMAGE/Alternance.webp')"></div>
+            <div class="acard-overlay"></div>
+            <div class="acard-content">
+              <h3 class="acard-name">Alternance</h3>
+              <p class="acard-desc">Mes expériences en entreprise — INSEE, G&amp;L Classroom, Campus Luminans.</p>
+              <a href="Alternance.html" class="acard-btn">EXPLORER →</a>
+            </div>
+          </div>
+          <div class="acard hidden-card" data-index="1">
+            <div class="acard-bg" style="background-image:url('IMAGE/Perso.webp')"></div>
+            <div class="acard-overlay"></div>
+            <div class="acard-content">
+              <h3 class="acard-name">Projets personnels</h3>
+              <p class="acard-desc">Explorations créatives en dehors du cadre scolaire et professionnel.</p>
+              <a href="MMI.html#perso" class="acard-btn">EXPLORER →</a>
+            </div>
+          </div>
+          <div class="acard hidden-card" data-index="2">
+            <div class="acard-bg" style="background-image:url('IMAGE/butmmi.webp')"></div>
+            <div class="acard-overlay"></div>
+            <div class="acard-content">
+              <h3 class="acard-name">BUT MMI</h3>
+              <p class="acard-desc">Projets réalisés dans le cadre de mon BUT Métiers du Multimédia et de l'Internet.</p>
+              <a href="MMI.html" class="acard-btn">EXPLORER →</a>
+            </div>
+          </div>
+        </div>
+        <div class="fan-nav">
+          <button class="fan-btn" id="fanPrev" aria-label="Précédent">‹</button>
+          <div class="fan-dots-wrap">
+            <span class="fan-dot active"></span>
+            <span class="fan-dot"></span>
+            <span class="fan-dot"></span>
+          </div>
+          <button class="fan-btn" id="fanNext" aria-label="Suivant">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="contact-inner">
+      <h2 id="contact-title" class="contact-title">CONTACT</h2>
+      <div class="contact-card">
+        <p class="contact-card-sub">Travaillons <em>ensemble !</em></p>
+        <div class="contact-msg success" id="contactSuccess" hidden>✓ Message bien envoyé ! Je vous répondrai très bientôt.</div>
+        <div class="contact-msg error" id="contactError" hidden>✗ Une erreur est survenue. Veuillez réessayer ou m'écrire directement.</div>
+        <form class="contact-form" id="contactForm">
+          <input type="text" name="name" placeholder="Nom *" required />
+          <input type="text" name="prenom" placeholder="Prénom *" required />
+          <input type="email" name="email" placeholder="Mail *" required />
+          <textarea name="message" placeholder="Message *" rows="5" required></textarea>
+          <button type="submit" class="contact-btn">ENVOYER</button>
+        </form>
+      </div>
+      <div class="contact-infos">
+        <a href="mailto:sabankeriane42@gmail.com" class="contact-info-pill">
+          <span class="cip-icon">✉</span><span class="cip-text">sabankeriane42@gmail.com</span>
+        </a>
+        <a href="tel:+590690910951" class="contact-info-pill">
+          <span class="cip-icon">✆</span><span class="cip-text">+590 690 91 09 51</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" role="contentinfo">
+    <button class="footer-top-btn" id="scrollTopBtn" aria-label="Retour en haut">
+      <span class="footer-arrow">↑</span>
+    </button>
+    <a href="PERSO.html" class="footer-copy" aria-label="Retour accueil">© 2025 Saban Kériane. Tous droits réservés.</a>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/kerianecreates?igsh=MXFxMmNubjhsd2wydQ%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/kériane-saban-8a141a2ab" target="_blank" rel="noopener" class="footer-social-link" aria-label="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <a href="https://www.facebook.com/share/1FVfyiMeCB/?mibextid=wwXIfr" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modalParcours" role="dialog" aria-modal="true" aria-label="Parcours scolaire" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="closeParcours" aria-label="Fermer">✕</button>
+      <h3 class="modal-title">PARCOURS SCOLAIRE</h3>
+      <div class="parcours-timeline">
+        <div class="parcours-item">
+          <span class="parcours-date">2023 – 2026</span>
+          <div class="parcours-content">
+            <h4 class="parcours-school">IUT de Saint-Claude – Université des Antilles</h4>
+            <p class="parcours-desc">Bachelor Universitaire de Technologie – Métiers du Multimédia et de l'Internet (BUT MMI)</p>
+          </div>
+        </div>
+        <div class="parcours-item">
+          <span class="parcours-date">2020 – 2023</span>
+          <div class="parcours-content">
+            <h4 class="parcours-school">Lycée Hyacinthe Bastaraud – Grand-Bourg, Marie-Galante</h4>
+            <p class="parcours-desc">Baccalauréat Général – Spécialités HGGSP &amp; HLP</p>
+          </div>
+        </div>
+        <div class="parcours-item">
+          <span class="parcours-date">2016 – 2020</span>
+          <div class="parcours-content">
+            <h4 class="parcours-school">Collège Nelson Mandela – Capesterre, Marie-Galante</h4>
+            <p class="parcours-desc">Brevet des collèges – Mention Bien</p>
+          </div>
+        </div>
+      </div>
+      <a href="https://www.linkedin.com/in/kériane-saban-8a141a2ab/details/certifications/" target="_blank" rel="noopener" class="modal-cert-link">
+        Accéder à mes certifications →
+      </a>
+    </div>
+  </div>
+
+  <div class="float-widget" id="floatWidget">
+    <button class="float-main-btn" id="floatMainBtn" aria-label="Accessibilité et traduction">
+      <span class="float-icon">⚙</span>
+    </button>
+    <div class="float-panel" id="floatPanel" hidden>
+      <div class="float-section">
+        <p class="float-section-label">LANGUE</p>
+        <div class="float-lang-btns">
+          <button class="float-lang-btn active" data-lang="fr">FR</button>
+          <button class="float-lang-btn" data-lang="en">EN</button>
+          <button class="float-lang-btn" data-lang="es">ES</button>
+        </div>
+      </div>
+      <div class="float-divider"></div>
+      <div class="float-section">
+        <p class="float-section-label">LECTURE VOCALE</p>
+        <button class="float-voice-btn" id="floatVoiceBtn">
+          <span id="voiceIcon">🔊</span>
+          <span id="voiceLabel">Lire la page</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="Accueil.js"></script>
+</body>
+</html>

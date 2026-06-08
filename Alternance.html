@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Alternance — Kériane Saban</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <script>(function () { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); })();</script>
+    <style>
+        @font-face {
+            font-family: 'CustomFont';
+            src: url('TYPO/Sprite Graffiti.otf') format('opentype');
+        }
+
+        :root {
+            --blue: #2b6fff;
+            --nav: 88px;
+            --tr: .3s ease;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 clamp(1.2rem, 5vw, 3.5rem);
+            background: transparent;
+            border-bottom: 1px solid transparent;
+            transition: background var(--tr);
+        }
+
+        .navbar.scrolled {
+            background: rgba(6, 9, 26, .92);
+            backdrop-filter: blur(18px);
+            border-bottom-color: rgba(255, 255, 255, .07);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 54px;
+            height: 54px;
+            object-fit: contain;
+        }
+
+        .nav-brand {
+            font-family: 'CustomFont', 'IBM Plex Mono', monospace;
+            font-size: 1.1rem;
+            letter-spacing: .22em;
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.8rem;
+        }
+
+        .nav-item {
+            font-size: 1rem;
+            letter-spacing: .14em;
+            color: #fff;
+            font-weight: 500;
+            text-decoration: none;
+            transition: opacity var(--tr);
+        }
+
+        .nav-item:hover {
+            opacity: .6;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: .35rem;
+            background: none;
+            border: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1rem;
+            letter-spacing: .14em;
+            font-weight: 500;
+            color: #fff;
+            cursor: pointer;
+            transition: opacity var(--tr);
+        }
+
+        .dropdown-trigger:hover {
+            opacity: .6;
+        }
+
+        .chevron {
+            transition: transform var(--tr);
+        }
+
+        .dropdown-trigger[aria-expanded=true] .chevron {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 1rem);
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            background: #111828;
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 12px;
+            padding: .5rem 0;
+            min-width: 165px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .22s, transform .22s;
+            box-shadow: 0 14px 44px rgba(0, 0, 0, .5);
+            list-style: none;
+            z-index: 600;
+        }
+
+        .dropdown-menu.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: .75rem 1.5rem;
+            font-size: .95rem;
+            letter-spacing: .1em;
+            color: #fff;
+            text-decoration: none;
+            transition: background var(--tr);
+        }
+
+        .dropdown-menu li a:hover {
+            background: #1a2438;
+        }
+
+        .dropdown-menu li a.active {
+            color: var(--blue);
+        }
+
+        .nav-controls {
+            flex-shrink: 0;
+        }
+
+        .ctrl-btn {
+            background: none;
+            border: 2px solid #fff;
+            border-radius: 24px;
+            padding: .5rem 1.5rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .85rem;
+            letter-spacing: .16em;
+            color: #fff;
+            cursor: pointer;
+            transition: background var(--tr);
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(255, 255, 255, .15);
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .burger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            transition: all .3s;
+            transform-origin: center;
+        }
+
+        .burger.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .theme-mobile-btn {
+            display: none;
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            height: 100svh;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(.65);
+            transition: filter var(--tr);
+        }
+
+        [data-theme=light] .hero-bg img {
+            filter: brightness(.55);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, .05), rgba(6, 9, 26, .3));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .svg-alter {
+            width: clamp(260px, 50vw, 760px);
+            height: auto;
+            overflow: visible;
+            animation: slideDownFade .9s cubic-bezier(.22, 1, .36, 1) .2s both;
+        }
+
+        .svg-nance {
+            width: clamp(300px, 60vw, 900px);
+            height: auto;
+            overflow: visible;
+            margin-top: -2%;
+            animation: slideUpFade .9s cubic-bezier(.22, 1, .36, 1) .45s both;
+        }
+
+        .hero-trait {
+            width: clamp(120px, 24vw, 480px);
+            height: auto;
+            margin-top: -2rem;
+            display: block;
+            animation: fadeIn .8s ease .85s both;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .5rem;
+            animation: fadeIn .8s ease 1.2s both;
+        }
+
+        .scroll-hint-text {
+            font-size: .58rem;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .scroll-hint-line {
+            width: 1px;
+            height: 48px;
+            background: linear-gradient(to bottom, rgba(43, 111, 255, .7), transparent);
+        }
+
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(40px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes slideDownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-40px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        /* SECTION ENTREPRISES */
+        .ent-section {
+            background: #000;
+            padding: 8rem clamp(1.5rem, 8vw, 6rem) 5rem;
+        }
+
+        [data-theme=light] .ent-section {
+            background: #f4f2ed;
+        }
+
+        .ent-cards {
+            display: flex;
+            gap: 6rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* CARTE ENTREPRISE — plus de flip, zoom au hover */
+        .ent-card {
+            width: 240px;
+            height: 160px;
+            background: #1a237e;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(26, 35, 126, .5), 0 2px 8px rgba(0, 0, 0, .3);
+            transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease;
+        }
+
+        .ent-card:hover {
+            transform: scale(1.07);
+            box-shadow: 0 16px 48px rgba(26, 35, 126, .7), 0 0 0 2px rgba(43, 111, 255, .5);
+        }
+
+        .ent-card-glow {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 40px;
+            background: rgba(43, 111, 255, .35);
+            filter: blur(18px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .ent-logo {
+            max-width: 140px;
+            max-height: 80px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .ent-logo-fallback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ent-logo-text {
+            font-family: 'CustomFont', 'IBM Plex Mono', monospace;
+            font-size: 1.8rem;
+            color: #fff;
+            letter-spacing: .1em;
+        }
+
+        .ent-logo-sub {
+            font-size: .6rem;
+            letter-spacing: .2em;
+            color: rgba(255, 255, 255, .6);
+            text-transform: uppercase;
+        }
+
+        /* Indicateur "cliquer" */
+        .ent-card::after {
+            content: 'VOIR +';
+            position: absolute;
+            bottom: .6rem;
+            right: .8rem;
+            font-size: .48rem;
+            letter-spacing: .2em;
+            color: rgba(255, 255, 255, .35);
+            transition: color .25s;
+        }
+
+        .ent-card:hover::after {
+            color: rgba(255, 255, 255, .7);
+        }
+
+        /* MODALE ENTREPRISE — 2 cartes côte à côte */
+        .ent-modal-ov {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            background: rgba(0, 0, 0, .88);
+            backdrop-filter: blur(18px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .ent-modal-ov.open {
+            display: flex;
+        }
+
+        .ent-modal-ov.vis {
+            opacity: 1;
+        }
+
+        .ent-modal-box {
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            display: flex;
+            gap: 1.5rem;
+            position: relative;
+            align-items: stretch;
+        }
+
+        /* Carte 1 : entreprise */
+        .ent-modal-company {
+            flex: 1;
+            background: #111828;
+            border-radius: 18px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            border: 1px solid rgba(43, 111, 255, .2);
+        }
+
+        .ent-modal-logo-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a237e;
+            border-radius: 12px;
+            padding: 1.2rem;
+            min-height: 90px;
+        }
+
+        .ent-modal-logo {
+            max-width: 120px;
+            max-height: 60px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        .ent-modal-logo-txt {
+            font-family: 'CustomFont', monospace;
+            font-size: 1.6rem;
+            color: #fff;
+            letter-spacing: .1em;
+        }
+
+        .ent-modal-company-name {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .ent-modal-company-desc {
+            font-size: .82rem;
+            line-height: 1.9;
+            color: #fff;
+        }
+
+        /* Carte 2 : missions */
+        .ent-modal-missions {
+            flex: 1;
+            background: #0d1021;
+            border-radius: 18px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            border: 1px solid rgba(43, 111, 255, .2);
+        }
+
+        .ent-modal-label {
+            font-size: .58rem;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: var(--blue);
+        }
+
+        .ent-modal-poste {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .ent-modal-date {
+            font-size: .7rem;
+            letter-spacing: .18em;
+            color: rgba(255, 255, 255, .4);
+            text-transform: uppercase;
+        }
+
+        .ent-modal-missions-list {
+            display: flex;
+            flex-direction: column;
+            gap: .6rem;
+            margin-top: .3rem;
+        }
+
+        .ent-modal-mission-item {
+            display: flex;
+            align-items: flex-start;
+            gap: .7rem;
+            font-size: .78rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, .7);
+        }
+
+        .ent-modal-mission-item::before {
+            content: '→';
+            color: var(--blue);
+            flex-shrink: 0;
+            margin-top: .05em;
+        }
+
+        /* Bouton fermer */
+        .ent-modal-close {
+            position: absolute;
+            top: -.6rem;
+            right: -.6rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .1);
+            border: 1px solid rgba(255, 255, 255, .2);
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .2s;
+        }
+
+        .ent-modal-close:hover {
+            background: rgba(255, 255, 255, .22);
+        }
+
+        /* ─── RESTE DES SECTIONS (identique au doc 6) ─── */
+        .real-section {
+            background: #000;
+            padding: 2.5rem clamp(1.5rem, 8vw, 6rem) 4rem;
+        }
+
+        [data-theme=light] .real-section {
+            background: #f4f2ed;
+        }
+
+        .real-header {
+            text-align: center;
+            width: 100%;
+        }
+
+        .real-svg-wrap {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .svg-realis {
+            width: clamp(300px, 60vw, 820px);
+            height: auto;
+            overflow: visible;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .real-trait {
+            width: 180px;
+            height: auto;
+            margin: .8rem auto .6rem;
+            display: block;
+        }
+
+        [data-theme=light] .real-trait {
+            filter: invert(1);
+        }
+
+        .real-desc {
+            font-size: .95rem;
+            line-height: 2;
+            color: #fff;
+            margin-top: 1.2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        [data-theme=light] .real-desc {
+            color: #111;
+        }
+
+        [data-theme=light] .svg-realis tspan[fill="#ffffff"] {
+            fill: #111;
+        }
+
+        .carousel-outer {
+            position: relative;
+            overflow: hidden;
+            margin-top: 4.5rem;
+            padding: 1rem 0;
+        }
+
+        .carousel-track {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            transition: transform .5s cubic-bezier(.4, 0, .2, 1);
+            will-change: transform;
+        }
+
+        .c-card {
+            flex-shrink: 0;
+            width: 220px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #111828;
+            cursor: pointer;
+            transition: transform .5s cubic-bezier(.4, 0, .2, 1), opacity .5s cubic-bezier(.4, 0, .2, 1), box-shadow .5s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        [data-theme=light] .c-card {
+            background: #fff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+        }
+
+        [data-theme=light] .c-card-body {
+            background: #f5f5f5;
+        }
+
+        [data-theme=light] .c-card-title {
+            color: #111;
+        }
+
+        [data-theme=light] .c-card-ent {
+            color: rgba(0, 0, 0, .4);
+        }
+
+        [data-theme=light] .c-card-btn {
+            background: #111;
+            color: #fff;
+        }
+
+        [data-theme=light] .c-card-btn:hover {
+            background: var(--blue);
+        }
+
+        [data-theme=light] .c-card-avatar {
+            border-color: #f5f5f5;
+            background: #f5f5f5;
+        }
+
+        [data-theme=light] .c-card-avatar-fb {
+            border-color: #f5f5f5;
+        }
+
+        .c-card-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            filter: brightness(.85);
+            transition: filter .3s;
+            display: block;
+        }
+
+        .c-card:hover .c-card-img {
+            filter: brightness(1);
+        }
+
+        .c-card-body {
+            background: #181c2e;
+            padding: .8rem 1rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .3rem;
+        }
+
+        .c-card-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: contain;
+            background: #fff;
+            margin-top: -22px;
+            border: 3px solid #181c2e;
+            position: relative;
+            z-index: 1;
+        }
+
+        .c-card-avatar-fb {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #1a237e;
+            margin-top: -22px;
+            border: 3px solid #181c2e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .5rem;
+            color: #fff;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+        }
+
+        .c-card-title {
+            font-size: .78rem;
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+            margin-top: .3rem;
+            line-height: 1.3;
+        }
+
+        .c-card-ent {
+            font-size: .58rem;
+            letter-spacing: .15em;
+            color: rgba(255, 255, 255, .4);
+            text-transform: uppercase;
+        }
+
+        .c-card-btn {
+            margin-top: .5rem;
+            padding: .38rem 1.2rem;
+            background: #fff;
+            color: #111;
+            border: none;
+            border-radius: 999px;
+            font-family: 'CustomFont', 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: .08em;
+            transition: background .2s;
+        }
+
+        .c-card-btn:hover {
+            background: #e8eaf6;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .carousel-nav-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .1);
+            border: 1px solid rgba(255, 255, 255, .2);
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .2s;
+        }
+
+        .carousel-nav-btn:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+        }
+
+        [data-theme=light] .carousel-nav-btn {
+            background: rgba(0, 0, 0, .08);
+            border-color: rgba(0, 0, 0, .2);
+            color: #111;
+        }
+
+        [data-theme=light] .carousel-nav-btn:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff;
+        }
+
+        /* Modale réalisations */
+        .modal-ov {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            background: rgba(0, 0, 0, .88);
+            backdrop-filter: blur(16px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .modal-ov.open {
+            display: flex;
+        }
+
+        .modal-ov.vis {
+            opacity: 1;
+        }
+
+        .modal-box {
+            display: flex;
+            gap: 2.5rem;
+            width: 100%;
+            max-width: 860px;
+            max-height: 90vh;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .modal-img-w {
+            flex-shrink: 0;
+            width: 42%;
+        }
+
+        .modal-img {
+            width: 100%;
+            border-radius: 16px;
+            object-fit: cover;
+            display: block;
+            max-height: 70vh;
+        }
+
+        .modal-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: .8rem;
+            padding-top: .5rem;
+        }
+
+        .modal-ent {
+            font-size: .85rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .modal-title {
+            font-family: 'CustomFont', 'IBM Plex Mono', monospace;
+            font-size: 1.6rem;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .modal-desc {
+            font-size: .86rem;
+            line-height: 1.9;
+            color: #fff;
+        }
+
+        .modal-vid-btn {
+            display: none;
+            align-items: center;
+            gap: .5rem;
+            padding: .5rem 1.2rem;
+            border: 1px solid rgba(43, 111, 255, .4);
+            border-radius: 999px;
+            color: var(--blue);
+            text-decoration: none;
+            font-size: .62rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            width: fit-content;
+            transition: background .2s, color .2s;
+        }
+
+        .modal-vid-btn.show {
+            display: inline-flex;
+        }
+
+        .modal-vid-btn:hover {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -.5rem;
+            right: -.5rem;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .1);
+            border: 1px solid rgba(255, 255, 255, .2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1rem;
+            transition: background .2s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, .2);
+        }
+
+        /* TÉMOIGNAGES */
+        .temo-section {
+            background: linear-gradient(to bottom, #000000, #00022e);
+            padding: 2.5rem clamp(1.5rem, 8vw, 6rem) 8rem;
+        }
+
+        [data-theme=light] .temo-section {
+            background: linear-gradient(to bottom, #f4f2ed, #e8eaf6);
+        }
+
+        .temo-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .temo-title {
+            font-family: 'CustomFont', 'IBM Plex Mono', monospace;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            color: var(--blue);
+            letter-spacing: .05em;
+        }
+
+        [data-theme=light] .temo-title {
+            color: #1a237e;
+        }
+
+        .temo-trait {
+            width: 180px;
+            height: auto;
+            margin: .8rem auto 0;
+            display: block;
+        }
+
+        [data-theme=light] .temo-trait {
+            filter: invert(1);
+        }
+
+        .temo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.4rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .temo-card {
+            background: rgba(255, 255, 255, .08);
+            border-radius: 14px;
+            padding: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            gap: .6rem;
+        }
+
+        [data-theme=light] .temo-card {
+            background: rgba(26, 35, 126, .08);
+        }
+
+        .temo-quote {
+            font-size: 2rem;
+            color: rgba(255, 255, 255, .5);
+            line-height: 1;
+            margin-bottom: -.3rem;
+        }
+
+        [data-theme=light] .temo-quote {
+            color: rgba(26, 35, 126, .4);
+        }
+
+        .temo-text {
+            font-size: .8rem;
+            line-height: 1.75;
+            color: #fff;
+        }
+
+        [data-theme=light] .temo-text {
+            color: #111;
+        }
+
+        .temo-stars {
+            font-size: 1.1rem;
+            color: var(--blue);
+            letter-spacing: .1em;
+        }
+
+        .temo-author {
+            font-size: .65rem;
+            letter-spacing: .15em;
+            color: rgba(255, 255, 255, .8);
+            text-transform: uppercase;
+        }
+
+        [data-theme=light] .temo-author {
+            color: rgba(0, 0, 0, .5);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #00022e;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            padding: 2.5rem clamp(1.5rem, 6vw, 5rem);
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        [data-theme=light] .footer {
+            background: #e8eaf6;
+            border-top-color: rgba(26, 35, 126, .15);
+        }
+
+        .footer-back-btn {
+            background: none;
+            border: 1px solid rgba(255, 255, 255, .4);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background .2s, border-color .2s;
+            justify-self: start;
+        }
+
+        .footer-back-btn:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+        }
+
+        [data-theme=light] .footer-back-btn {
+            color: #1a237e;
+            border-color: rgba(26, 35, 126, .3);
+        }
+
+        .footer-copy {
+            font-size: .78rem;
+            letter-spacing: .08em;
+            color: #fff;
+            text-decoration: none;
+            text-align: center;
+            justify-self: center;
+            transition: color .2s;
+        }
+
+        .footer-copy:hover {
+            color: var(--blue);
+        }
+
+        [data-theme=light] .footer-copy {
+            color: #1a237e;
+        }
+
+        .footer-socials {
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+            justify-self: end;
+            padding-right: 4rem;
+        }
+
+        .footer-social-link {
+            color: #fff;
+            display: flex;
+            align-items: center;
+            transition: color .2s, transform .2s;
+        }
+
+        .footer-social-link svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .footer-social-link:hover {
+            color: var(--blue);
+            transform: translateY(-3px);
+        }
+
+        [data-theme=light] .footer-social-link {
+            color: #1a237e;
+        }
+
+        /* FLOAT WIDGET */
+        .float-widget {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 8000;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: .8rem;
+        }
+
+        .float-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--blue);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(43, 111, 255, .5);
+            font-size: 1.1rem;
+            color: #fff;
+            transition: transform .25s;
+        }
+
+        .float-panel {
+            background: #111828;
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 16px;
+            padding: 1.2rem;
+            width: 200px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .float-panel[hidden] {
+            display: none;
+        }
+
+        .float-lbl {
+            font-size: .58rem;
+            letter-spacing: .2em;
+            color: rgba(255, 255, 255, .35);
+        }
+
+        .float-div {
+            height: 1px;
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .float-lang-btns {
+            display: flex;
+            gap: .4rem;
+        }
+
+        .float-lang-btn {
+            flex: 1;
+            border-radius: 8px;
+            padding: .38rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .7rem;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, .1);
+            background: rgba(255, 255, 255, .06);
+            color: rgba(255, 255, 255, .5);
+            transition: all .2s;
+        }
+
+        .float-lang-btn.active {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff;
+        }
+
+        .float-voice-btn {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            width: 100%;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 8px;
+            padding: .45rem .85rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            color: rgba(255, 255, 255, .65);
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .float-voice-btn:hover {
+            border-color: var(--blue);
+            color: #fff;
+            background: rgba(43, 111, 255, .15);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:1024px) {
+            .ent-cards {
+                gap: 2rem;
+            }
+        }
+
+        @media(max-width:768px) {
+            .nav-controls {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .theme-mobile-btn {
+                display: flex;
+                background: none;
+                border: 2px solid rgba(255, 255, 255, .4);
+                border-radius: 24px;
+                padding: .4rem 1.2rem;
+                font-family: 'IBM Plex Mono', monospace;
+                font-size: .82rem;
+                letter-spacing: .15em;
+                color: #fff;
+                cursor: pointer;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: var(--nav);
+                left: 0;
+                right: 0;
+                background: rgba(6, 9, 26, .98) !important;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                gap: 1.5rem;
+                z-index: 490;
+                border-bottom: 1px solid rgba(43, 111, 255, .2);
+            }
+
+            .nav-links .nav-item,
+            .nav-links .dropdown-trigger {
+                font-size: 1.1rem;
+            }
+
+            .nav-links .dropdown {
+                width: 100%;
+            }
+
+            .nav-links .dropdown-trigger {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .nav-links .dropdown-menu {
+                position: static;
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+                box-shadow: none;
+                background: rgba(255, 255, 255, .06);
+                width: 100%;
+                margin-top: .5rem;
+                display: none;
+            }
+
+            .nav-links .dropdown-menu.open {
+                display: block;
+            }
+
+            .svg-alter {
+                width: clamp(200px, 82vw, 380px);
+            }
+
+            .svg-nance {
+                width: clamp(230px, 92vw, 440px);
+            }
+
+            .hero-trait {
+                width: clamp(120px, 52vw, 200px);
+                margin-top: -1.2rem;
+            }
+
+            .ent-section {
+                padding: 3.5rem 1.2rem;
+            }
+
+            .ent-cards {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+            }
+
+            .ent-card {
+                width: 180px;
+                height: 130px;
+            }
+
+            .ent-modal-box {
+                flex-direction: column;
+                max-height: 88vh;
+                overflow-y: auto;
+            }
+
+            .temo-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: .8rem;
+            }
+
+            .temo-card {
+                aspect-ratio: auto;
+            }
+
+            .temo-section {
+                padding: 4rem 1.2rem 4rem;
+            }
+
+            .modal-box {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+
+            .modal-img-w {
+                width: 100%;
+            }
+
+            .modal-img {
+                max-height: 40vh;
+            }
+
+            .footer {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 1rem !important;
+                padding: 2rem 1.2rem !important;
+            }
+
+            .footer-socials {
+                padding-right: 0 !important;
+            }
+        }
+
+        @media(max-width:640px) {
+            .temo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:480px) {
+            .temo-grid {
+                grid-template-columns: 1fr !important;
+                display: grid !important;
+            }
+
+            .ent-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .ent-card {
+                width: 85vw;
+                max-width: 300px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo"><img src="IMAGE/LOGO.webp" alt="Logo" class="logo-img"
+                onerror="this.style.display='none'" /><span class="nav-brand">PORTFOLIO</span></a>
+        <button class="burger" id="burger" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html" class="nav-item" id="nav-accueil">Accueil</a>
+            <div class="dropdown">
+                <button class="dropdown-trigger" id="ddTrig" aria-expanded="false"><span
+                        id="nav-projets">Projets</span><span class="chevron">▾</span></button>
+                <ul class="dropdown-menu" id="ddMenu">
+                    <li><a href="MMI.html" id="dd-univ">Mes projets</a></li>
+                    <li><a href="alternance.html" class="active" id="dd-alt">Alternance</a></li>
+                </ul>
+            </div>
+            <a href="index.html#contact" class="nav-item" id="nav-contact">Contact</a>
+            <button class="theme-mobile-btn" id="themeToggleMobile"><span id="themeLabelMobile">NUIT</span></button>
+        </nav>
+        <div class="nav-controls"><button class="ctrl-btn" id="themeToggle"><span id="themeLabel">NUIT</span></button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg"><img id="heroBgImg" src="IMAGE/Alternancefond-1.webp" alt=""
+                onerror="this.parentElement.style.background='#060918'" /></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <svg class="svg-alter" viewBox="0 0 700 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <path id="arcA" d="M 20,120 Q 350,10 680,120" />
+                </defs>
+                <text font-family="CustomFont,IBM Plex Mono,monospace" font-size="148" fill="#2b6fff"
+                    text-anchor="middle">
+                    <textPath href="#arcA" startOffset="50%">ALTER</textPath>
+                </text>
+            </svg>
+            <svg class="svg-nance" viewBox="0 0 800 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <path id="arcN" d="M 20,140 Q 400,30 780,140" />
+                </defs>
+                <text font-family="CustomFont,IBM Plex Mono,monospace" font-size="168" fill="#ffffff"
+                    text-anchor="middle">
+                    <textPath href="#arcN" startOffset="50%">NANCE</textPath>
+                </text>
+            </svg>
+            <img src="IMAGE/SER.webp" alt="" class="hero-trait" onerror="this.style.display='none'" />
+        </div>
+        <div class="scroll-hint"><span class="scroll-hint-text" id="h-scroll">DÉFILER</span>
+            <div class="scroll-hint-line"></div>
+        </div>
+    </section>
+
+    <!-- ENTREPRISES -->
+    <section class="ent-section">
+        <div class="ent-cards">
+            <div class="ent-card" data-ent="insee">
+                <img src="IMAGE/LOGO_INSEE.webp" alt="INSEE" class="ent-logo" onerror="this.style.display='none'" />
+                <div class="ent-logo-fallback"><span class="ent-logo-text">INSEE</span><span
+                        class="ent-logo-sub">Antilles-Guyane</span></div>
+                <div class="ent-card-glow"></div>
+            </div>
+            <div class="ent-card" data-ent="gl">
+                <div class="ent-logo-fallback"><span class="ent-logo-text">G&amp;L</span><span
+                        class="ent-logo-sub">Classroom.com</span></div>
+                <div class="ent-card-glow"></div>
+            </div>
+            <div class="ent-card" data-ent="campus">
+                <img src="IMAGE/LOGO_CAMPUS.webp" alt="Campus Luminans" class="ent-logo"
+                    onerror="this.style.display='none'" />
+                <div class="ent-logo-fallback"><span class="ent-logo-text">CAMPUS</span><span
+                        class="ent-logo-sub">Luminans</span></div>
+                <div class="ent-card-glow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODALE ENTREPRISE -->
+    <div class="ent-modal-ov" id="entModalOv">
+        <div class="ent-modal-box">
+            <button class="ent-modal-close" id="entModalClose">✕</button>
+            <div class="ent-modal-company">
+                <div class="ent-modal-logo-wrap">
+                    <img class="ent-modal-logo" id="entModalLogo" src="" alt="" />
+                    <span class="ent-modal-logo-txt" id="entModalLogoTxt" style="display:none"></span>
+                </div>
+                <h2 class="ent-modal-company-name" id="entModalName"></h2>
+                <p class="ent-modal-company-desc" id="entModalDesc"></p>
+            </div>
+            <div class="ent-modal-missions">
+                <p class="ent-modal-label" id="entModalLabel">POSTE</p>
+                <p class="ent-modal-poste" id="entModalPoste"></p>
+                <p class="ent-modal-date" id="entModalDate"></p>
+                <div class="ent-modal-missions-list" id="entModalMissions"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RÉALISATIONS -->
+    <section class="real-section">
+        <div class="real-header">
+            <div class="real-svg-wrap">
+                <svg class="svg-realis" viewBox="0 0 1000 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <path id="arcReal" d="M 30,115 Q 500,50 970,115" />
+                    </defs>
+                    <text font-family="CustomFont,IBM Plex Mono,monospace" font-size="110" text-anchor="middle">
+                        <textPath href="#arcReal" startOffset="50%">
+                            <tspan fill="#ffffff">RÉALIS</tspan>
+                            <tspan fill="#2b6fff">ATIONS</tspan>
+                        </textPath>
+                    </text>
+                </svg>
+            </div>
+            <img src="IMAGE/TRAIT.webp" alt="" class="real-trait" onerror="this.style.display='none'" />
+            <p class="real-desc" id="real-desc">Réalisations graphiques et vidéos créées au cours de mes expériences en
+                alternance, mêlant création visuelle et communication digitale.</p>
+        </div>
+        <div class="carousel-outer" id="carouselOuter">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="c-card" data-title="Z-Cards" data-title-en="Z-Cards" data-title-es="Z-Cards"
+                    data-desc-en="Creation of institutional Z-Cards for INSEE Antilles-Guyane."
+                    data-desc-es="Creación de Z-Cards institucionales para el INSEE Antillas-Guyana." data-ent="INSEE"
+                    data-desc="Création de Z-Cards institutionnelles pour l'INSEE Antilles-Guyane."
+                    data-img="IMAGE/Z.webp"><img class="c-card-img" src="IMAGE/Z.webp" alt="" />
+                    <div class="c-card-body"><img class="c-card-avatar" src="IMAGE/LOGO_INSEE2-1.webp" alt=""
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                        <div class="c-card-avatar-fb" style="display:none">IN</div>
+                        <p class="c-card-title">Z-Cards</p>
+                        <p class="c-card-ent">@insee</p><button class="c-card-btn">Voir</button>
+                    </div>
+                </div>
+                <div class="c-card" data-title="La Minute Stat'" data-title-en="La Minute Stat'"
+                    data-title-es="La Minute Stat'"
+                    data-desc-en="Social media visuals for statistical data popularization."
+                    data-desc-es="Visuales de redes sociales para la divulgación de datos estadísticos."
+                    data-ent="INSEE" data-desc="Visuels réseaux sociaux pour la vulgarisation de données statistiques."
+                    data-img="IMAGE/LE-CHIFFRE-DE-LA-SEMAINE-MARTINIQUE-12-01-26.webp"><img class="c-card-img"
+                        src="IMAGE/LE-CHIFFRE-DE-LA-SEMAINE-MARTINIQUE-12-01-26.webp" alt="" />
+                    <div class="c-card-body"><img class="c-card-avatar" src="IMAGE/LOGO_INSEE2-1.webp" alt=""
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                        <div class="c-card-avatar-fb" style="display:none">IN</div>
+                        <p class="c-card-title">La Minute Stat'</p>
+                        <p class="c-card-ent">@insee</p><button class="c-card-btn">Voir</button>
+                    </div>
+                </div>
+                <div class="c-card" data-title="Recensement 2026" data-title-en="2026 Census" data-title-es="Censo 2026"
+                    data-desc-en="Video editing for the 2026 census campaign."
+                    data-desc-es="Montaje de video para la campaña del censo 2026." data-ent="INSEE"
+                    data-desc="Montage vidéo pour la campagne de recensement 2026." data-img="IMAGE/RP-2026.webp"
+                    data-video="https://youtube.com/shorts/DotRh3jpWAs?feature=share"><img class="c-card-img"
+                        src="IMAGE/RP-2026.webp" alt="" />
+                    <div class="c-card-body"><img class="c-card-avatar" src="IMAGE/LOGO_INSEE2-1.webp" alt=""
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                        <div class="c-card-avatar-fb" style="display:none">IN</div>
+                        <p class="c-card-title">Recensement 2026</p>
+                        <p class="c-card-ent">@insee</p><button class="c-card-btn">Voir</button>
+                    </div>
+                </div>
+                <div class="c-card" data-title="Journée internationale" data-title-en="International Day"
+                    data-title-es="Día internacional" data-desc-en="Social media visuals for international days."
+                    data-desc-es="Visuales de redes sociales para los días internacionales." data-ent="INSEE"
+                    data-desc="Visuels réseaux sociaux pour les journées internationales."
+                    data-img="IMAGE/Journée-internationale-de-la-couverture-sanitaire-universelle-_1_.webp"><img
+                        class="c-card-img"
+                        src="IMAGE/Journée-internationale-de-la-couverture-sanitaire-universelle-_1_.webp" alt="" />
+                    <div class="c-card-body"><img class="c-card-avatar" src="IMAGE/LOGO_INSEE2-1.webp" alt=""
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                        <div class="c-card-avatar-fb" style="display:none">IN</div>
+                        <p class="c-card-title">Journée internationale</p>
+                        <p class="c-card-ent">@insee</p><button class="c-card-btn">Voir</button>
+                    </div>
+                </div>
+                <div class="c-card" data-title="Vidéo promotionnelle" data-title-en="Promotional video"
+                    data-title-es="Video promocional" data-desc-en="Promotional video for G&L Classroom."
+                    data-desc-es="Video de promoción para G&L Classroom." data-ent="G&amp;L Classroom"
+                    data-desc="Vidéo de promotion pour G&amp;L Classroom." data-img="IMAGE/BARBADE.webp"
+                    data-video="https://youtube.com/shorts/8zqJJ3cByeQ"><img class="c-card-img" src="IMAGE/BARBADE.webp"
+                        alt="" />
+                    <div class="c-card-body"><img class="c-card-avatar" src="IMAGE/LOGO_GL.webp" alt=""
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                        <div class="c-card-avatar-fb" style="display:none">GL</div>
+                        <p class="c-card-title">Vidéo promotionnelle</p>
+                        <p class="c-card-ent">@glclassroom</p><button class="c-card-btn">Voir</button>
+                    </div>
+                </div>
+                <div class="c-card" data-title="Carte de visite" data-title-en="Business card"
+                    data-title-es="Tarjeta de visita" data-desc-en="Business cards for G&L Classroom."
+                    data-desc-es="Tarjetas de visita para G&L Classroom." data-ent="G&amp;L Classroom"
+                    data-desc="Cartes de visite pour G&amp;L Classroom." data-img="IMAGE/2.webp"><img class="c-card-img"
+                        src="IMAGE/carte-de-visites-minia-2.webp" alt="" />
+                    <div class="c-card-body"><img class="c-card-avatar" src="IMAGE/LOGO_GL.webp" alt=""
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                        <div class="c-card-avatar-fb" style="display:none">GL</div>
+                        <p class="c-card-title">Carte de visite</p>
+                        <p class="c-card-ent">@glclassroom</p><button class="c-card-btn">Voir</button>
+                    </div>
+                </div>
+                <div class="c-card" data-title="Voyage Barbade" data-title-en="Barbados trip"
+                    data-title-es="Viaje Barbados" data-desc-en="Social media content for the Barbados trip."
+                    data-desc-es="Contenido de redes sociales para el viaje a Barbados." data-ent="G&amp;L Classroom"
+                    data-desc="Contenus réseaux sociaux pour le voyage à la Barbade."
+                    data-img="IMAGE/POST-INSTAGRAM-PROMOTION-BARBADE.webp"><img class="c-card-img"
+                        src="IMAGE/POST-INSTAGRAM-PROMOTION-BARBADE.webp" alt="" />
+                    <div class="c-card-body"><img class="c-card-avatar" src="IMAGE/LOGO_GL.webp" alt=""
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                        <div class="c-card-avatar-fb" style="display:none">GL</div>
+                        <p class="c-card-title">Voyage Barbade</p>
+                        <p class="c-card-ent">@glclassroom</p><button class="c-card-btn">Voir</button>
+                    </div>
+                </div>
+                <div class="c-card" data-title="Dépliant BUT MMI" data-title-en="BUT MMI brochure"
+                    data-title-es="Folleto BUT MMI" data-desc-en="Presentation brochure for the BUT MMI program."
+                    data-desc-es="Folleto de presentación del programa BUT MMI." data-ent="Campus Luminans"
+                    data-desc="Dépliant de présentation du BUT MMI."
+                    data-img="IMAGE/DEPLIANT-PARTIE-1-JPO-IUT-DE-LA-GUADELOUPE.webp"><img class="c-card-img"
+                        src="IMAGE/BUT.webp" alt="" />
+                    <div class="c-card-body"><img class="c-card-avatar" src="IMAGE/LOGO_CAMPUS-1.webp" alt=""
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                        <div class="c-card-avatar-fb" style="display:none">CL</div>
+                        <p class="c-card-title">Dépliant BUT MMI</p>
+                        <p class="c-card-ent">@campus.luminans</p><button class="c-card-btn">Voir</button>
+                    </div>
+                </div>
+                <div class="c-card" data-title="Avant-première FANON" data-title-en="FANON premiere"
+                    data-title-es="Estreno FANON" data-desc-en="Digital communication for the FANON film premiere."
+                    data-desc-es="Comunicación digital para el estreno de la película FANON." data-ent="Campus Luminans"
+                    data-desc="Communication pour l'avant-première du film FANON." data-img="IMAGE/Interview.webp"
+                    data-video="https://youtube.com/shorts/geq2KVR4K_U"><img class="c-card-img"
+                        src="IMAGE/Interview.webp" alt="" />
+                    <div class="c-card-body"><img class="c-card-avatar" src="IMAGE/LOGO_CAMPUS-1.webp" alt=""
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                        <div class="c-card-avatar-fb" style="display:none">CL</div>
+                        <p class="c-card-title">Avant-première FANON</p>
+                        <p class="c-card-ent">@campus.luminans</p><button class="c-card-btn">Voir</button>
+                    </div>
+                </div>
+                <div class="c-card" data-title="LESPRI MAS" data-title-en="LESPRI MAS" data-title-es="LESPRI MAS"
+                    data-desc-en="Participation in the LESPRI MAS TV show."
+                    data-desc-es="Participación en el programa de televisión LESPRI MAS." data-ent="Campus Luminans"
+                    data-desc="Participation à l'émission LESPRI MAS." data-img="IMAGE/LESPRI-MAS-FLYER-JCL-.webp"><img
+                        class="c-card-img" src="IMAGE/CARNAVAL.webp" alt="" />
+                    <div class="c-card-body"><img class="c-card-avatar" src="IMAGE/LOGO_CAMPUS-1.webp" alt=""
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                        <div class="c-card-avatar-fb" style="display:none">CL</div>
+                        <p class="c-card-title">LESPRI MAS</p>
+                        <p class="c-card-ent">@campus.luminans</p><button class="c-card-btn">Voir</button>
+                    </div>
+                </div>
+                <div class="c-card" data-title="Carte de Vœux" data-title-en="Greeting card"
+                    data-title-es="Tarjeta de felicitación" data-desc-en="Official greeting card for partners."
+                    data-desc-es="Tarjeta de felicitación oficial para los socios." data-ent="Campus Luminans"
+                    data-desc="Carte de vœux officielle pour les partenaires."
+                    data-img="IMAGE/Carte-de-Voeux-2025-Agence-Marketing-Entreprise-Professionnel-Brillant-étoiles-Bleu-Doré.webp">
+                    <img class="c-card-img"
+                        src="IMAGE/Carte-de-Voeux-2025-Agence-Marketing-Entreprise-Professionnel-Brillant-étoiles-Bleu-Doré.webp"
+                        alt="" />
+                    <div class="c-card-body"><img class="c-card-avatar" src="IMAGE/LOGO_CAMPUS-1.webp" alt=""
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                        <div class="c-card-avatar-fb" style="display:none">CL</div>
+                        <p class="c-card-title">Carte de Vœux</p>
+                        <p class="c-card-ent">@campus.luminans</p><button class="c-card-btn">Voir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-nav"><button class="carousel-nav-btn" id="cPrev">‹</button><button class="carousel-nav-btn"
+                id="cNext">›</button></div>
+    </section>
+
+    <div class="modal-ov" id="modalOv">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="modal-img-w"><img class="modal-img" id="modalImg" src="" alt="" /></div>
+            <div class="modal-info">
+                <p class="modal-ent" id="modalEnt"></p>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-desc" id="modalDesc"></p>
+                <a class="modal-vid-btn" id="modalVid" href="#" target="_blank" rel="noopener">
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.4" />
+                        <path d="M8 7l6 3-6 3V7z" fill="currentColor" />
+                    </svg>
+                    <span id="modal-vid-txt">Voir la vidéo</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <section class="temo-section">
+        <div class="temo-header">
+            <h2 class="temo-title" id="temo-title">TÉMOIGNAGES</h2><img src="IMAGE/TRAIT.webp" alt="" class="temo-trait"
+                onerror="this.style.display='none'" />
+        </div>
+        <div class="temo-grid">
+            <div class="temo-card">
+                <div class="temo-quote">❝❝</div>
+                <p class="temo-text" id="t0">Collègue de Kériane durant une année, j'ai particulièrement apprécié sa
+                    rigueur et son professionnalisme. Son sens de l'analyse et sa maîtrise des outils sont un atout
+                    précieux.</p>
+                <div class="temo-stars">★★★★★</div>
+                <p class="temo-author">Laurence GALLY – INSEE ANTILLES-GUYANE</p>
+            </div>
+            <div class="temo-card">
+                <div class="temo-quote">❝❝</div>
+                <p class="temo-text" id="t1">Kériane a réalisé de superbes affiches, cartes de visite et vidéos. Très
+                    réactive et flexible, elle a géré un besoin urgent avec une grande efficacité. Je la recommande à
+                    100&nbsp;%.</p>
+                <div class="temo-stars">★★★★★</div>
+                <p class="temo-author">Lionel VILMEN – G&amp;L CLASSROOM</p>
+            </div>
+            <div class="temo-card">
+                <div class="temo-quote">❝❝</div>
+                <p class="temo-text" id="t2">Kériane est une apprentie impliquée, sérieuse et motivée. Elle réalise les
+                    missions qui lui sont confiées avec rigueur et professionnalisme, tout en étant autonome et
+                    créative.</p>
+                <div class="temo-stars">★★★★★</div>
+                <p class="temo-author">Bénédicte CHANTEUR – INSEE ANTILLES-GUYANE</p>
+            </div>
+            <div class="temo-card">
+                <div class="temo-quote">❝❝</div>
+                <p class="temo-text" id="t3">Kériane s'est facilement intégrée à l'équipe. Discrète mais forte de
+                    propositions, son regard extérieur a permis une évolution significative de notre communication sur
+                    nos réseaux sociaux. Sa maîtrise des logiciels est un atout précieux. Un réel plaisir de travailler
+                    avec elle.</p>
+                <div class="temo-stars">★★★★★</div>
+                <p class="temo-author">Marrolanie GUACIDE – INSEE ANTILLES-GUYANE</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <button class="footer-back-btn" id="backTop">↑</button>
+        <a href="PERSO.html" class="footer-copy" id="footer-copy">© 2025 Saban Kériane. Tous droits réservés.</a>
+        <div class="footer-socials">
+            <a href="https://www.instagram.com/kerianecreates" target="_blank" rel="noopener"
+                class="footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg></a>
+            <a href="https://www.linkedin.com/in/kériane-saban-8a141a2ab" target="_blank" rel="noopener"
+                class="footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect x="2" y="9" width="4" height="12" />
+                    <circle cx="4" cy="4" r="2" />
+                </svg></a>
+            <a href="https://www.facebook.com/share/1FVfyiMeCB" target="_blank" rel="noopener"
+                class="footer-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg></a>
+        </div>
+    </footer>
+
+    <div class="float-widget">
+        <button class="float-btn" id="floatBtn">⚙</button>
+        <div class="float-panel" id="floatPanel" hidden>
+            <div>
+                <p class="float-lbl" id="fl-lang">LANGUE</p>
+                <div class="float-lang-btns">
+                    <button class="float-lang-btn active" data-lang="fr">FR</button>
+                    <button class="float-lang-btn" data-lang="en">EN</button>
+                    <button class="float-lang-btn" data-lang="es">ES</button>
+                </div>
+            </div>
+            <div class="float-div"></div>
+            <div>
+                <p class="float-lbl" id="fl-voice">LECTURE VOCALE</p>
+                <button class="float-voice-btn" id="voiceBtn">
+                    <span id="voiceIcon">🔊</span>
+                    <span id="voiceLabel">Lire la page</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ── NAVBAR ── */
+        window.addEventListener('scroll', function () {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        }, { passive: true });
+        var burger = document.getElementById('burger');
+        var nl = document.getElementById('navLinks');
+        function isMob() { return window.innerWidth <= 768; }
+        if (isMob()) nl.style.display = 'none';
+        window.addEventListener('resize', function () {
+            if (!isMob()) { nl.style.display = ''; }
+            else if (!burger.classList.contains('active')) { nl.style.display = 'none'; }
+        });
+        burger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = burger.classList.contains('active');
+            burger.classList.toggle('active', !open);
+            nl.style.display = open ? 'none' : 'flex';
+        });
+        document.addEventListener('click', function (e) {
+            if (!burger.contains(e.target) && !nl.contains(e.target)) {
+                burger.classList.remove('active');
+                if (isMob()) nl.style.display = 'none';
+            }
+        });
+        var ddt = document.getElementById('ddTrig');
+        var ddm = document.getElementById('ddMenu');
+        ddt.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var o = ddt.getAttribute('aria-expanded') === 'true';
+            ddt.setAttribute('aria-expanded', String(!o));
+            ddm.classList.toggle('open', !o);
+        });
+        document.addEventListener('click', function () {
+            ddt.setAttribute('aria-expanded', 'false');
+            ddm.classList.remove('open');
+        });
+
+        /* ── DONNÉES ── */
+        var root = document.documentElement;
+        var curLang = localStorage.getItem('lang') || 'fr';
+        var ttsOn = false;
+
+        var T = {
+            fr: {
+                'btn-nuit': 'NUIT', 'btn-jour': 'JOUR', 'h-scroll': 'DÉFILER',
+                'nav-accueil': 'Accueil', 'nav-projets': 'Projets', 'nav-contact': 'Contact',
+                'dd-alt': 'Alternance', 'dd-univ': 'Mes projets', 'dd-perso': 'Personnelle',
+                'real-desc': "Réalisations graphiques et vidéos créées au cours de mes expériences en alternance, mêlant création visuelle et communication digitale.",
+                'card-voir': 'Voir', 'modal-vid-txt': 'Voir la vidéo',
+                't0': "Collègue de Kériane durant une année, j'ai particulièrement apprécié sa rigueur et son professionnalisme.",
+                't1': "Kériane a réalisé de superbes affiches, cartes de visite et vidéos. Je la recommande à 100 %.",
+                't2': 'Kériane est une apprentie impliquée, sérieuse et motivée. Elle réalise les missions qui lui sont confiées avec rigueur et professionnalisme, tout en étant autonome et créative.', 't3': "Kériane s'est facilement intégrée à l'équipe. Discrète mais forte de propositions, son regard extérieur a permis une évolution significative de notre communication à travers l'ensemble de nos réseaux sociaux.Sa maîtrise de nombreux logiciels est un avantage non négligeable.Travailler avec Kériane a été un réel plaisir tout au long de cette année scolaire.",
+                'temo-title': 'TÉMOIGNAGES', 'footer-copy': '© 2025 Saban Kériane. Tous droits réservés.',
+                'fl-lang': 'LANGUE', 'fl-voice': 'LECTURE VOCALE', 'voice-read': 'Lire la page', 'voice-stop': 'Arrêter'
+            },
+            en: {
+                'btn-nuit': 'NIGHT', 'btn-jour': 'DAY', 'h-scroll': 'SCROLL',
+                'nav-accueil': 'Home', 'nav-projets': 'Projects', 'nav-contact': 'Contact',
+                'dd-alt': 'Internship', 'dd-univ': 'My projects', 'dd-perso': 'Personal',
+                'real-desc': 'Graphic and video creations made during my work-study experiences, combining visual creativity and digital communication.',
+                'card-voir': 'View', 'modal-vid-txt': 'Watch video',
+                't0': "A colleague of Kériane for a year, I particularly appreciated her rigor and professionalism. Her analytical skills and mastery of tools are a precious asset.",
+                't1': 'Kériane created superb posters, business cards and videos. Very reactive and flexible. 100% recommended.',
+                't2': 'Kériane is a dedicated, reliable, and motivated apprentice. She carries out the tasks assigned to her with diligence and professionalism, while being autonomous and creative.', 't3': 'Kériane fit right in with the team. She’s low-key but full of great ideas, and her fresh perspective has helped us make significant improvements to our communication across all our social media channels. Her proficiency with a wide range of software is a major asset. It’s been a real pleasure working with Kériane throughout this school year.',
+                'temo-title': 'TESTIMONIALS', 'footer-copy': '© 2025 Saban Kériane. All rights reserved.',
+                'fl-lang': 'LANGUAGE', 'fl-voice': 'VOICE READING', 'voice-read': 'Read page', 'voice-stop': 'Stop',
+                'ent-label': 'POSITION', 'ent-insee-name': 'National Institute of Statistics and Economic Studies',
+                'ent-insee-desc': "INSEE is France's official public body for the production and publication of statistics. The Antilles-Guyane regional office covers Guadeloupe, Martinique and French Guiana.",
+                'ent-insee-poste': 'External communication apprentice', 'ent-insee-date': 'September 2025 – Present',
+                'ent-insee-missions': 'Institutional video editing, statistical infographic design, social media management and communication material production.',
+                'ent-gl-name': 'G&L Classroom.com',
+                'ent-gl-desc': "G&L Classroom is a company specializing in private English tutoring and the organization of language trips to English-speaking islands.",
+                'ent-gl-poste': 'Community Manager', 'ent-gl-date': '2024',
+                'ent-gl-missions': 'Visual content creation, social media management, print material production and promotional video design.',
+                'ent-campus-name': 'Campus Luminans',
+                'ent-campus-desc': "The Campus des Métiers et Qualifications de l'Audiovisuel et du Cinéma de la Guadeloupe – Campus LUMINANS – is a collaborative space bringing together all stakeholders in the Creative Industries sector (ICC).",
+                'ent-campus-poste': 'Communication officer', 'ent-campus-date': 'January – June 2025',
+                'ent-campus-missions': 'Social media management, institutional scheduling, video editing for cultural events and communication visual creation.'
+            },
+            es: {
+                'btn-nuit': 'NOCHE', 'btn-jour': 'DÍA', 'h-scroll': 'DESPLAZAR',
+                'nav-accueil': 'Inicio', 'nav-projets': 'Proyectos', 'nav-contact': 'Contacto',
+                'dd-alt': 'Prácticas', 'dd-univ': 'Mis proyectos', 'dd-perso': 'Personal',
+                'real-desc': 'Realizaciones gráficas y videos creados durante mis experiencias en alternancia, combinando creatividad visual y comunicación digital.',
+                'card-voir': 'Ver', 'modal-vid-txt': 'Ver vídeo',
+                't0': 'Colega de Kériane durante un año, aprecié especialmente su rigor y profesionalismo. Su dominio de herramientas es un activo valioso.',
+                't1': 'Kériane realizó excelentes carteles, tarjetas y videos. Muy reactiva y eficiente. 100% recomendable.',
+                't2': 'Kériane es una aprendiz comprometida, responsable y motivada. Realiza las tareas que se le asignan con rigor y profesionalismo, siendo al mismo tiempo autónoma y creativa.', 't3': 'Kériane se ha integrado fácilmente en el equipo. Discreta pero con muchas ideas, su visión externa ha permitido una evolución significativa de nuestra comunicación en todas nuestras redes sociales. Su dominio de numerosos programas informáticos es una ventaja nada desdeñable. Trabajar con Kériane ha sido un auténtico placer a lo largo de este curso escolar.',
+                'temo-title': 'TESTIMONIOS', 'footer-copy': '© 2025 Saban Kériane. Todos los derechos reservados.',
+                'fl-lang': 'IDIOMA', 'fl-voice': 'LECTURA DE VOZ', 'voice-read': 'Leer página', 'voice-stop': 'Detener',
+                'ent-label': 'PUESTO', 'ent-insee-name': 'Instituto Nacional de Estadística y Estudios Económicos',
+                'ent-insee-desc': "El INSEE es el organismo público oficial encargado de la producción y publicación de estadísticas en Francia. La dirección Antillas-Guyana cubre Guadalupe, Martinica y Guayana Francesa.",
+                'ent-insee-poste': 'Aprendiza en comunicación externa', 'ent-insee-date': 'Septiembre 2025 – Hoy',
+                'ent-insee-missions': 'Montaje de video institucional, creación de infografías estadísticas, gestión de redes sociales y producción de soportes de comunicación.',
+                'ent-gl-name': 'G&L Classroom.com',
+                'ent-gl-desc': "G&L Classroom es una empresa especializada en clases particulares de inglés y la organización de viajes lingüísticos a islas anglófonas.",
+                'ent-gl-poste': 'Community Manager', 'ent-gl-date': '2024',
+                'ent-gl-missions': 'Creación de contenidos visuales, gestión de redes sociales, producción de soportes impresos y diseño de videos promocionales.',
+                'ent-campus-name': 'Campus Luminans',
+                'ent-campus-desc': "El Campus de Oficios y Calificaciones del Audiovisual y del Cine de Guadalupe – Campus LUMINANS – es un espacio de colaboración que reúne a todos los actores del territorio en torno al sector de las Industrias Creativas (ICC).",
+                'ent-campus-poste': 'Responsable de comunicación', 'ent-campus-date': 'Enero – Junio 2025',
+                'ent-campus-missions': 'Gestión de redes sociales, concertación de citas institucionales, montaje de video para eventos culturales y creación de visuales de comunicación.'
+            }
+        };
+
+        var ENT_DATA = {
+            insee: {
+                nameFull: 'Institut national de la statistique et des études économiques',
+                logoSrc: 'IMAGE/LOGO_INSEE.webp', logoFb: 'IN',
+                desc: "L'INSEE est l'organisme public français chargé de la production et la publication des statistiques officielles. La direction Antilles-Guyane couvre la Guadeloupe, la Martinique et la Guyane.",
+                date: "Septembre 2025 – Aujourd'hui",
+                poste: 'Apprentie en communication externe',
+                missions: "Montage vidéo institutionnel, création d'infographies statistiques, gestion des réseaux sociaux et conception de supports de communication."
+            },
+            gl: {
+                nameFull: 'G&L Classroom.com',
+                logoSrc: '', logoFb: 'G&L',
+                desc: "G&L Classroom est une entreprise spécialisée dans les cours particuliers d'anglais et l'organisation de voyages linguistiques dans des îles anglophones.",
+                date: '2024',
+                poste: 'Community Manager',
+                missions: "Création de contenus visuels, gestion des réseaux sociaux, production de supports print et conception de vidéos promotionnelles."
+            },
+            campus: {
+                nameFull: 'Campus Luminans',
+                logoSrc: 'IMAGE/LOGO_CAMPUS.webp', logoFb: 'CL',
+                desc: "Le Campus des Métiers et Qualifications de l'Audiovisuel et du Cinéma de la Guadeloupe – Campus LUMINANS – est un espace de collaboration qui fédère l'ensemble des acteurs du territoire, autour de la filière des Industries Créatives (ICC).",
+                date: 'Janvier – Juin 2025',
+                poste: 'Chargée de communication',
+                missions: "Animation des réseaux sociaux, prise de rendez-vous, montage vidéo pour événements culturels et création de visuels de communication."
+            }
+        };
+
+        /* ── THEME ── */
+        var IMG_NUIT = 'IMAGE/Alternancefond-1.webp';
+        var IMG_JOUR = 'IMAGE/ALTERBB-1.webp';
+
+        function applyTheme(t) {
+            root.setAttribute('data-theme', t);
+            localStorage.setItem('theme', t);
+            var isDark = t === 'dark';
+            var lbl = isDark ? T[curLang]['btn-nuit'] : T[curLang]['btn-jour'];
+            document.getElementById('themeLabel').textContent = lbl;
+            var tml = document.getElementById('themeLabelMobile');
+            if (tml) tml.textContent = lbl;
+            var bg = document.getElementById('heroBgImg');
+            if (bg) bg.src = isDark ? IMG_NUIT : IMG_JOUR;
+            if (window._carouselRefresh) window._carouselRefresh();
+        }
+        document.getElementById('themeToggle').addEventListener('click', function () {
+            applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+        var tmb = document.getElementById('themeToggleMobile');
+        if (tmb) tmb.addEventListener('click', function () {
+            applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+
+        /* ── MODALE ENTREPRISE ── */
+        var entModal = document.getElementById('entModalOv');
+
+        function addLogoFb(wrap, txt) {
+            var fb = document.createElement('span');
+            fb.className = 'ent-modal-card-logo-fb';
+            fb.textContent = txt;
+            wrap.appendChild(fb);
+        }
+
+        function openEntModal(key) {
+            var d = ENT_DATA[key];
+            if (!d) return;
+            var t = T[curLang];
+            var pfx = 'ent-' + key + '-';
+            /* Logo */
+            var logo = document.getElementById('entModalLogo');
+            var logoTxt = document.getElementById('entModalLogoTxt');
+            if (d.logoSrc) {
+                logo.src = d.logoSrc;
+                logo.style.display = '';
+                logoTxt.style.display = 'none';
+                logo.onerror = function () { logo.style.display = 'none'; logoTxt.textContent = d.logoFb; logoTxt.style.display = ''; };
+            } else {
+                logo.style.display = 'none';
+                logoTxt.textContent = d.logoFb;
+                logoTxt.style.display = '';
+            }
+            /* Textes — traduits si dispo, sinon français par défaut */
+            document.getElementById('entModalName').textContent = t[pfx + 'name'] || d.nameFull;
+            document.getElementById('entModalDesc').textContent = t[pfx + 'desc'] || d.desc;
+            document.getElementById('entModalPoste').textContent = t[pfx + 'poste'] || d.poste;
+            document.getElementById('entModalDate').textContent = t[pfx + 'date'] || d.date;
+            document.getElementById('entModalMissions').textContent = t[pfx + 'missions'] || d.missions;
+            /* Label POSTE */
+            var entLbl = document.getElementById('entModalLabel');
+            if (entLbl) entLbl.textContent = t['ent-label'] || 'POSTE';
+            entModal.classList.add('open');
+            requestAnimationFrame(function () { entModal.classList.add('vis'); });
+            document.body.style.overflow = 'hidden';
+        }
+        function closeEntModal() {
+            entModal.classList.remove('vis');
+            setTimeout(function () { entModal.classList.remove('open'); }, 300);
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.ent-card').forEach(function (card) {
+            card.addEventListener('click', function () { openEntModal(card.getAttribute('data-ent')); });
+        });
+        document.getElementById('entModalClose').addEventListener('click', closeEntModal);
+        entModal.addEventListener('click', function (e) { if (e.target === entModal) closeEntModal(); });
+
+        /* ── CARROUSEL ── */
+        (function () {
+            var track = document.getElementById('carouselTrack');
+            if (!track) return;
+            var cards = Array.from(track.querySelectorAll('.c-card'));
+            var n = cards.length, idx = 0, CW = 220, GAP = 24;
+
+            function applyStyles(noAnim) {
+                var TR = noAnim ? 'none' : 'transform .5s cubic-bezier(.4,0,.2,1), opacity .5s, box-shadow .5s';
+                var isLight = root.getAttribute('data-theme') === 'light';
+                cards.forEach(function (c, ci) {
+                    var diff = ci - idx;
+                    if (diff > n / 2) diff -= n;
+                    if (diff < -n / 2) diff += n;
+                    c.style.transition = TR;
+                    c.style.flexShrink = '0';
+                    c.style.width = CW + 'px';
+                    if (diff === 0) {
+                        c.style.transform = 'scale(1.1)';
+                        c.style.opacity = '1';
+                        c.style.zIndex = '10';
+                        c.style.boxShadow = isLight ? '0 8px 30px rgba(0,0,0,.15)' : '0 28px 70px rgba(0,0,0,.75)';
+                        c.style.pointerEvents = 'auto';
+                        c.style.visibility = 'visible';
+                    } else if (Math.abs(diff) === 1) {
+                        c.style.transform = 'scale(0.88)';
+                        c.style.opacity = isLight ? '1' : '0.5';
+                        c.style.zIndex = '5';
+                        c.style.boxShadow = 'none';
+                        c.style.pointerEvents = 'auto';
+                        c.style.visibility = 'visible';
+                    } else {
+                        c.style.transform = 'scale(0.75)';
+                        c.style.opacity = '0';
+                        c.style.zIndex = '1';
+                        c.style.pointerEvents = 'none';
+                        c.style.visibility = 'hidden';
+                    }
+                });
+                var outerW = document.getElementById('carouselOuter').offsetWidth;
+                var offset = idx * (CW + GAP) - (outerW / 2 - CW / 2);
+                track.style.transition = noAnim ? 'none' : 'transform .5s cubic-bezier(.4,0,.2,1)';
+                track.style.transform = 'translateX(' + (-offset) + 'px)';
+            }
+
+            function goTo(i) { idx = ((i % n) + n) % n; applyStyles(false); }
+            document.getElementById('cPrev').addEventListener('click', function () { goTo(idx - 1); });
+            document.getElementById('cNext').addEventListener('click', function () { goTo(idx + 1); });
+            var tx = 0;
+            track.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+            track.addEventListener('touchend', function (e) {
+                var d = tx - e.changedTouches[0].clientX;
+                if (Math.abs(d) > 50) goTo(d > 0 ? idx + 1 : idx - 1);
+            }, { passive: true });
+            window.addEventListener('resize', function () { applyStyles(true); });
+            applyStyles(true);
+            setTimeout(function () { applyStyles(true); }, 100);
+            window._carouselRefresh = function () { applyStyles(true); };
+
+            var modal = document.getElementById('modalOv');
+            var mImg = document.getElementById('modalImg');
+            var mEnt = document.getElementById('modalEnt');
+            var mTitle = document.getElementById('modalTitle');
+            var mDesc = document.getElementById('modalDesc');
+            var mVid = document.getElementById('modalVid');
+
+            function openModal(card) {
+                mImg.src = card.getAttribute('data-img') || '';
+                mEnt.textContent = card.getAttribute('data-ent') || '';
+                /* Titre et desc selon la langue active */
+                var tKey = curLang === 'en' ? 'data-title-en' : curLang === 'es' ? 'data-title-es' : 'data-title';
+                var dKey = curLang === 'en' ? 'data-desc-en' : curLang === 'es' ? 'data-desc-es' : 'data-desc';
+                mTitle.textContent = card.getAttribute(tKey) || card.getAttribute('data-title') || '';
+                mDesc.textContent = card.getAttribute(dKey) || card.getAttribute('data-desc') || '';
+                var v = card.getAttribute('data-video') || '';
+                mVid.href = v;
+                mVid.classList.toggle('show', !!v);
+                modal.classList.add('open');
+                requestAnimationFrame(function () { modal.classList.add('vis'); });
+            }
+            function closeModal() {
+                modal.classList.remove('vis');
+                setTimeout(function () { modal.classList.remove('open'); mImg.src = ''; }, 300);
+            }
+            cards.forEach(function (card) {
+                card.querySelector('.c-card-btn').addEventListener('click', function (e) {
+                    e.stopPropagation(); openModal(card);
+                });
+            });
+            document.getElementById('modalClose').addEventListener('click', closeModal);
+            modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') { closeModal(); closeEntModal(); }
+            });
+        })();
+
+        /* ── RETOUR HAUT ── */
+        document.getElementById('backTop').addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* ── FLOAT ── */
+        var floatBtn = document.getElementById('floatBtn');
+        var floatPanel = document.getElementById('floatPanel');
+        floatBtn.addEventListener('click', function (e) { e.stopPropagation(); floatPanel.hidden = !floatPanel.hidden; });
+        floatPanel.addEventListener('click', function (e) { e.stopPropagation(); });
+        document.addEventListener('click', function () { floatPanel.hidden = true; });
+
+        /* ── TRADUCTION ── */
+        function applyT(lang) {
+            curLang = lang;
+            localStorage.setItem('lang', lang);
+            var t = T[lang];
+            ['h-scroll', 'real-desc', 't0', 't1', 't2', 't3', 'temo-title', 'footer-copy', 'fl-lang', 'fl-voice'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el && t[id] !== undefined) el.textContent = t[id];
+            });
+            var mvt = document.getElementById('modal-vid-txt');
+            if (mvt) mvt.textContent = t['modal-vid-txt'];
+            document.getElementById('nav-accueil').textContent = t['nav-accueil'];
+            document.getElementById('nav-contact').textContent = t['nav-contact'];
+            document.getElementById('nav-projets').textContent = t['nav-projets'] + ' ';
+            document.getElementById('dd-alt').textContent = t['dd-alt'];
+            document.getElementById('dd-univ').textContent = t['dd-univ'];
+            document.getElementById('dd-perso').textContent = t['dd-perso'];
+            var isDark = root.getAttribute('data-theme') === 'dark';
+            document.getElementById('themeLabel').textContent = isDark ? t['btn-nuit'] : t['btn-jour'];
+            var tml = document.getElementById('themeLabelMobile');
+            if (tml) tml.textContent = isDark ? t['btn-nuit'] : t['btn-jour'];
+            if (!ttsOn) {
+                var vl = document.getElementById('voiceLabel');
+                if (vl) vl.textContent = t['voice-read'];
+            }
+            document.querySelectorAll('.c-card').forEach(function (card) {
+                var btn = card.querySelector('.c-card-btn');
+                if (btn) btn.textContent = t['card-voir'] || 'Voir';
+            });
+            document.querySelectorAll('.float-lang-btn').forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+            });
+
+            /* Modale entreprise : label POSTE */
+            var entLbl = document.getElementById('entModalLabel');
+            if (entLbl && t['ent-label']) entLbl.textContent = t['ent-label'];
+
+            /* Titres SVG ALTER/NANCE */
+            var svgAlter = { fr: 'ALTER', en: 'ALTER', es: 'ALTER' };
+            var svgNance = { fr: 'NANCE', en: 'NANCE', es: 'NANCIA' };
+            var tpAlter = document.querySelector('.svg-alter textPath');
+            if (tpAlter) tpAlter.textContent = svgAlter[lang] || 'ALTER';
+            var tpNance = document.querySelector('.svg-nance textPath');
+            if (tpNance) tpNance.textContent = svgNance[lang] || 'NANCE';
+
+            /* Titres SVG RÉALIS/ATIONS */
+            var svgRealis = { fr: 'RÉALIS', en: 'REALI', es: 'REALIZ' };
+            var svgAtions = { fr: 'ATIONS', en: 'ZATIONS', es: 'ACIONES' };
+            var tpReal = document.querySelector('.svg-realis textPath tspan:first-child');
+            if (tpReal) tpReal.textContent = svgRealis[lang] || 'RÉALIS';
+            var tpAtion = document.querySelector('.svg-realis textPath tspan:last-child');
+            if (tpAtion) tpAtion.textContent = svgAtions[lang] || 'ATIONS';
+
+            /* Modale réalisations : bouton vidéo */
+            var mvt = document.getElementById('modal-vid-txt');
+            if (mvt && t['modal-vid-txt']) mvt.textContent = t['modal-vid-txt'];
+        }
+
+        document.querySelectorAll('.float-lang-btn').forEach(function (b) {
+            b.addEventListener('click', function () { applyT(b.getAttribute('data-lang')); });
+        });
+
+        /* ── VOCAL ── */
+        document.getElementById('voiceBtn').addEventListener('click', function () {
+            if (!('speechSynthesis' in window)) return;
+            if (ttsOn) {
+                window.speechSynthesis.cancel();
+                ttsOn = false;
+                document.getElementById('voiceIcon').textContent = '🔊';
+                document.getElementById('voiceLabel').textContent = T[curLang]['voice-read'];
+                return;
+            }
+            var u = new SpeechSynthesisUtterance(document.body.innerText.trim());
+            u.lang = curLang === 'en' ? 'en-US' : curLang === 'es' ? 'es-ES' : 'fr-FR';
+            u.rate = 0.92;
+            u.onend = function () {
+                ttsOn = false;
+                document.getElementById('voiceIcon').textContent = '🔊';
+                document.getElementById('voiceLabel').textContent = T[curLang]['voice-read'];
+            };
+            window.speechSynthesis.speak(u);
+            ttsOn = true;
+            document.getElementById('voiceIcon').textContent = '⏹';
+            document.getElementById('voiceLabel').textContent = T[curLang]['voice-stop'];
+        });
+
+        /* ── INIT ── */
+        applyT(curLang);
+        applyTheme(localStorage.getItem('theme') || 'dark');
+
+    </script>
+</body>
+
+</html>

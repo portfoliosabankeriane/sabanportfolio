@@ -1,0 +1,181 @@
+/* =====================================================
+   PORTFOLIO – Responsive.css
+   ===================================================== */
+
+/* ── Tablette ≤ 900px ──────────────────────────────── */
+@media (max-width: 900px) {
+  .nav-links { gap: 1.8rem; }
+  .nav-item, .dropdown-trigger { font-size: .95rem; }
+  .logo-img { width: 50px; height: 50px; }
+}
+
+/* ── Mobile ≤ 768px ────────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* Cache liens + bouton thème desktop */
+  .nav-links    { display: none; }
+  .nav-controls { display: none; }
+
+  /* Affiche burger */
+  .burger { display: flex; }
+
+  /* Menu ouvert : slide fluide depuis le haut */
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: fixed;
+    top: var(--nav-height);
+    left: 0; right: 0;
+    background: rgba(6,9,26,.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 2rem 2rem 2.5rem;
+    gap: 1.8rem;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    z-index: 999;
+    animation: slideDown .3s cubic-bezier(.16,1,.3,1) forwards;
+  }
+
+  [data-theme="light"] .nav-links.open {
+    background: rgba(6,9,26,.97);
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Bouton thème dans le menu mobile visible */
+  .theme-mobile { display: inline-flex; }
+
+  /* Dropdown statique en mobile */
+  .dropdown-menu {
+    position: static;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto;
+    box-shadow: none;
+    border: none;
+    background: rgba(255,255,255,.06);
+    border-radius: var(--radius);
+    display: none;
+    padding: .3rem 0;
+    margin-top: .4rem;
+  }
+  .dropdown-menu.open { display: block; }
+
+  .nav-item,
+  .dropdown-trigger { font-size: 1.05rem; letter-spacing: .1em; }
+}
+
+/* ── Petit mobile ≤ 480px ──────────────────────────── */
+@media (max-width: 480px) {
+  :root { --nav-height: 66px; }
+
+  .logo-img  { width: 40px; height: 40px; }
+  .nav-brand { font-size: .9rem; }
+
+  /* SVG BIENVENUE : pleine largeur sur petit écran */
+  .svg-bien  { width: 96vw; margin-bottom: -8%; }
+  .svg-venue { width: 100vw; }
+
+  /* Traits : largeur adaptée */
+  .hero-lines { width: 80vw; margin-top: 0; }
+}
+
+/* ── À Propos ≤ 768px ──────────────────────────────── */
+@media (max-width: 768px) {
+  .about-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .about-right { align-items: center; }
+  .about-text  { text-align: left; }
+  .about-title-line { margin-inline: auto; }
+  .modal-box { padding: 2rem 1.2rem 1.5rem; }
+}
+
+/* ── À Propos ≤ 480px ──────────────────────────────── */
+@media (max-width: 480px) {
+  .about-photo { width: 160px; height: 160px; }
+  .cv-preview  { height: 45vh; }
+}
+/* ── Compétences ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .skills-cards-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-big-card { padding: 1.5rem 1.2rem; }
+}
+/* ── Outils cards ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .skills-cards-row { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (max-width: 480px) {
+  .skills-big-card { padding: 1.5rem 1.2rem; }
+}
+
+/* ── Projets Netflix ─────────────────────────────── */
+@media (max-width: 900px) {
+  .projets-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .projets-left { flex-direction: row; align-items: center; gap: 2rem; }
+  .proj-line1, .proj-line2 { font-size: clamp(3.5rem, 14vw, 6rem); }
+  #activeCard { max-width: 100%; height: 300px; }
+}
+
+@media (max-width: 600px) {
+  .projets-left { flex-direction: column; gap: 1rem; }
+  #activeCard { height: 260px; }
+  .acard-name { font-size: 1.3rem; }
+  .acard-desc { display: none; }
+  .stack-pile { display: none; }
+}
+
+/* ── Intro Graffiti ──────────────────────────────── */
+@media (max-width: 480px) {
+  .intro-logo  { width: 70px; height: 70px; }
+  .spray-ring  { width: 100px; height: 100px; }
+  .intro-skip  { top: 1rem; right: 1rem; font-size: .62rem; }
+}
+
+/* ── Contact ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+@media (max-width: 480px) {
+  .contact-btn { width: 100%; justify-content: center; }
+}
+
+/* ── Bouton flottant ─────────────────────────────── */
+@media (max-width: 480px) {
+  .float-widget { bottom: 1rem; right: 1rem; }
+  .float-main-btn { width: 48px; height: 48px; }
+  .float-panel { width: 190px; }
+}
+
+/* ── Footer ──────────────────────────────────────── */
+@media (max-width: 600px) {
+  .footer {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center;
+    gap: 1.2rem;
+    grid-template-columns: none !important;
+  }
+  .footer-top-btn { order: -1; align-self: center !important; justify-self: center !important; }
+  .footer-socials { justify-content: center !important; align-self: center !important; padding-right: 0 !important; padding-left: 70px !important; }
+  .footer-copy { text-align: center !important; align-self: center !important; justify-self: center !important; }
+}
